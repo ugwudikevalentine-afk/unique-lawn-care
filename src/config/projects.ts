@@ -1,120 +1,60 @@
-﻿import { Project } from "@/types/projects";
+import { Project, ProjectCategory } from '@/types/projects';
+
+export const projectCategories: ProjectCategory[] = [
+  { id: 'all', label: 'All Projects' },
+  { id: 'hardscaping', label: 'Hardscaping & Patios' },
+  { id: 'lighting', label: 'Landscape Lighting' },
+  { id: 'lawn-care', label: 'Turf Management' },
+  { id: 'drainage', label: 'Drainage Systems' },
+];
 
 export const projects: Project[] = [
   {
-    id: "1",
-    title: "Backyard Renovation",
-    category: "Landscape Installation",
-    location: "Cary, NC",
-    description:
-      "Complete backyard transformation including new sod, garden beds, and a stone patio area for outdoor entertaining.",
-    scope: "Full backyard renovation with grading, sod installation, mulched beds, and hardscape patio.",
-    images: ["/images/projects/project-01/main.jpg"],
-    beforeAfter: {
-      before: "/images/projects/project-01/before.jpg",
-      after: "/images/projects/project-01/after.jpg",
-    },
-    featured: true,
+    id: 'custom-paver-patio',
+    title: 'Hardscape & Outdoor Living Concept',
+    category: 'hardscaping',
+    location: 'Sample Concept — Raleigh, NC',
+    description: 'Sample pavers patio design concept with integrated seating wall and fire pit.',
+    images: [
+      'https://images.unsplash.com/photo-1585320806297-9794b3e4eeae?auto=format&fit=crop&w=1200&q=80',
+    ],
+    features: ['Custom Pavers', 'Built-in Fire Pit', 'Seating Walls'],
+    year: '2024',
   },
   {
-    id: "2",
-    title: "Front Yard Curb Appeal",
-    category: "Garden Beds",
-    location: "Raleigh, NC",
-    description:
-      "Updated front yard with fresh mulch, foundation plantings, and a defined walkway border.",
-    scope: "Bed re-edging, mulch installation, shrub planting, and walkway border definition.",
-    images: ["/images/projects/project-02/main.jpg"],
-    featured: true,
+    id: 'architectural-lighting',
+    title: 'Architectural Landscape Lighting Concept',
+    category: 'lighting',
+    location: 'Sample Concept — Cary, NC',
+    description: 'Low-voltage LED lighting arrangement highlighting stone pathways and mature trees.',
+    images: [
+      'https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=1200&q=80',
+    ],
+    features: ['Low-Voltage LED', 'Pathway Lighting', 'Automated Controls'],
+    year: '2024',
   },
   {
-    id: "3",
-    title: "Seasonal Color Installation",
-    category: "Planting",
-    location: "Durham, NC",
-    description:
-      "Vibrant seasonal color beds installed at the entry and along the driveway for year-round visual interest.",
-    scope: "Annual and perennial selection, bed preparation, and seasonal planting rotation.",
-    images: ["/images/projects/project-03/main.jpg"],
-    featured: true,
+    id: 'turf-renovation',
+    title: 'Bermuda Turf Renovation Concept',
+    category: 'lawn-care',
+    location: 'Sample Concept — Wake Forest, NC',
+    description: 'Aeration, overseeding, and soil conditioning transformation concept.',
+    images: [
+      'https://images.unsplash.com/photo-1592417817098-8fd3d9eb14a5?auto=format&fit=crop&w=1200&q=80',
+    ],
+    features: ['Aeration & Overseeding', 'Clay Soil Amendment', 'Organic Fertilization'],
+    year: '2024',
   },
   {
-    id: "4",
-    title: "Lawn Restoration",
-    category: "Lawn Care",
-    location: "Apex, NC",
-    description:
-      "Overseeded and fertilized a thin, patchy Bermuda lawn back to full, healthy coverage over two seasons.",
-    scope: "Aeration, overseeding, fertilization program, and weed control.",
-    images: ["/images/projects/project-04/main.jpg"],
-    beforeAfter: {
-      before: "/images/projects/project-04/before.jpg",
-      after: "/images/projects/project-04/after.jpg",
-    },
-    featured: false,
+    id: 'french-drain-system',
+    title: 'Yard Drainage Solution Concept',
+    category: 'drainage',
+    location: 'Sample Concept — Durham, NC',
+    description: 'Underground French drain and catch basin installation concept to mitigate water pooling.',
+    images: [
+      'https://images.unsplash.com/photo-1416879595882-3373a0480b5b?auto=format&fit=crop&w=1200&q=80',
+    ],
+    features: ['French Drain', 'Catch Basins', 'Downspout Piped Diversion'],
+    year: '2024',
   },
-  {
-    id: "5",
-    title: "Privacy Hedge Planting",
-    category: "Planting",
-    location: "Morrisville, NC",
-    description:
-      "Installed a row of mature Leyland cypress along the property line for immediate privacy screening.",
-    scope: "Tree selection, trenching, planting, and initial watering setup.",
-    images: ["/images/projects/project-05/main.jpg"],
-    featured: false,
-  },
-  {
-    id: "6",
-    title: "Mulch Refresh & Bed Cleanup",
-    category: "Garden Beds",
-    location: "Holly Springs, NC",
-    description:
-      "Spring cleanup and fresh pine mulch across all garden beds for a clean, maintained appearance.",
-    scope: "Weed removal, bed edging, and 3-inch pine mulch installation.",
-    images: ["/images/projects/project-06/main.jpg"],
-    featured: false,
-  },
-  {
-    id: "7",
-    title: "Weekly Lawn Maintenance",
-    category: "Lawn Maintenance",
-    location: "Wake Forest, NC",
-    description:
-      "Ongoing weekly mowing and edging service maintaining a pristine Zoysia lawn throughout the growing season.",
-    scope: "Weekly mowing, edging, trimming, and blowing.",
-    images: ["/images/projects/project-07/main.jpg"],
-    featured: false,
-  },
-  {
-    id: "8",
-    title: "Side Yard Transformation",
-    category: "Landscape Installation",
-    location: "Chapel Hill, NC",
-    description:
-      "Converted an unused side yard into a shaded garden retreat with native plantings and a gravel path.",
-    scope: "Grading, gravel path installation, native shade plantings, and mulch.",
-    images: ["/images/projects/project-08/main.jpg"],
-    featured: false,
-  },
-  {
-    id: "9",
-    title: "Fall Cleanup & Winterization",
-    category: "Lawn Care",
-    location: "Garner, NC",
-    description:
-      "Comprehensive fall leaf removal, bed cleanup, and winterization to protect the landscape through the cold months.",
-    scope: "Leaf removal, debris clearing, bed mulching, and irrigation winterization.",
-    images: ["/images/projects/project-09/main.jpg"],
-    featured: false,
-  },
-];
-
-export const projectCategories = [
-  "All",
-  "Lawn Maintenance",
-  "Lawn Care",
-  "Garden Beds",
-  "Planting",
-  "Landscape Installation",
 ];
