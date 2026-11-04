@@ -97,14 +97,14 @@ export default async function HomePage() {
                 <div className="relative aspect-video rounded-xl overflow-hidden mb-5">
                   <Image
                     src={service.image}
-                    alt={service.title}
+                    alt={service.name || 'Sample Service'}
                     fill
                     className="object-cover group-hover:scale-105 transition-transform duration-300"
                     sizes="(max-width: 768px) 100vw, 33vw"
                   />
                 </div>
                 <h3 className="text-xl font-bold font-heading text-neutral-900 dark:text-white mb-2">
-                  {service.title}
+                  {service.name}
                 </h3>
                 <p className="text-sm text-neutral-600 dark:text-neutral-300 mb-4">
                   {service.shortDescription}

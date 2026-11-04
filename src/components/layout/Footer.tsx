@@ -36,7 +36,7 @@ export function Footer() {
               {mainNavigation.map((item) => (
                 <li key={item.href}>
                   <Link href={item.href} className="hover:text-primary-light transition-colors">
-                    {item.name}
+                    {item.label}
                   </Link>
                 </li>
               ))}
@@ -65,7 +65,7 @@ export function Footer() {
             <ul className="space-y-3 text-sm text-neutral-400">
               <li className="flex items-center gap-2.5">
                 <Phone className="w-4 h-4 text-primary-light shrink-0" />
-                <span>{businessConfig.phone}</span>
+                <span>{businessConfig.phoneDisplay}</span>
               </li>
               <li className="flex items-center gap-2.5">
                 <Mail className="w-4 h-4 text-primary-light shrink-0" />
