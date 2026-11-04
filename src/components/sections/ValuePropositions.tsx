@@ -1,0 +1,66 @@
+"use client";
+import { Shield, Clock, MessageSquare, Star } from "lucide-react";
+import { SectionContainer } from "@/components/layout/SectionContainer";
+import AnimateOnScroll from "@/components/ui/AnimateOnScroll";
+import StaggerChildren from "@/components/ui/StaggerChildren";
+
+const values = [
+  {
+    icon: Shield,
+    title: "Locally Owned & Operated",
+    description:
+      "We live and work in the Triangle. Your neighborhood is our neighborhood, and we take pride in every property we service.",
+  },
+  {
+    icon: Star,
+    title: "Free Estimates, No Pressure",
+    description:
+      "Every estimate is completely free with no obligation. We earn your business through honest recommendations and quality work.",
+  },
+  {
+    icon: Clock,
+    title: "Reliable & On Time",
+    description:
+      "When we say we will be there, we will be there. Consistent scheduling and clear communication are the foundation of our service.",
+  },
+  {
+    icon: MessageSquare,
+    title: "Clear Communication",
+    description:
+      "From your first call to project completion, we keep you informed. No surprises, no hidden fees, no guesswork.",
+  },
+];
+
+export function ValuePropositions() {
+  return (
+    <SectionContainer variant="light">
+      <AnimateOnScroll className="text-center mb-12 md:mb-16">
+        <p className="text-sm font-semibold tracking-widest uppercase text-primary dark:text-primary-light mb-3">
+          Why Oakline
+        </p>
+        <h2 className="font-heading text-3xl md:text-4xl font-bold text-neutral-900 dark:text-white mb-4">
+          What Sets Us Apart
+        </h2>
+      </AnimateOnScroll>
+
+      <StaggerChildren className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+        {values.map((value) => {
+          const Icon = value.icon;
+          return (
+            <div key={value.title} className="text-center">
+              <div className="w-14 h-14 rounded-full bg-white dark:bg-neutral-800 shadow-card dark:shadow-none border border-neutral-200/50 dark:border-neutral-700 flex items-center justify-center mx-auto mb-5">
+                <Icon className="h-6 w-6 text-primary dark:text-primary-light" aria-hidden="true" />
+              </div>
+              <h3 className="font-heading text-lg font-semibold text-neutral-900 dark:text-white mb-2">
+                {value.title}
+              </h3>
+              <p className="text-neutral-700 dark:text-neutral-300 text-sm leading-relaxed">
+                {value.description}
+              </p>
+            </div>
+          );
+        })}
+      </StaggerChildren>
+    </SectionContainer>
+  );
+}
