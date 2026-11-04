@@ -5,7 +5,10 @@ export const businessConfig = {
   phone: 'tel:9195550199',
   email: 'hello@oaklineoutdoor.example',
   address: 'Raleigh-Durham, NC (Demo Concept)',
-  hours: ['Mon - Fri: 8:00 AM - 5:00 PM', 'Sat: By Appointment'],
+  hours: [
+    { day: 'Mon - Fri', hours: '8:00 AM - 5:00 PM' },
+    { day: 'Sat', hours: 'By Appointment' },
+  ],
   serviceArea: ['Raleigh', 'Durham', 'Cary', 'Wake Forest', 'Apex'],
   serviceAreas: ['Raleigh', 'Durham', 'Cary', 'Wake Forest', 'Apex'],
   licenseInfo: 'Sample Website Template by Valentine',
