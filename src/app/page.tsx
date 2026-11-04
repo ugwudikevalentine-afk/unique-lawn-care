@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { Suspense } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowRight, CheckCircle2, ShieldCheck, Sparkles } from 'lucide-react';
@@ -135,7 +135,9 @@ export default async function HomePage() {
               Test the lead generation workflow below with instant validation and analytics tracking.
             </p>
           </div>
-          <EstimateForm />
+          <Suspense fallback={<div className="text-center py-10 text-neutral-500">Loading estimate form...</div>}>
+            <EstimateForm />
+          </Suspense>
         </div>
       </section>
     </div>
