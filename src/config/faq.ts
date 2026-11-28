@@ -2,13 +2,12 @@
   question: string;
   answer: string;
 }
-
 export type FaqItem = FAQItem;
 
 export const faqConfig: FAQItem[] = [
   {
     question: "How do I get an estimate for tree removal or landscaping?",
-    answer: "You can call or text us directly at 586-709-2312 or submit our online quote form. We provide prompt, clear, free estimates across Shelby Township and surrounding communities.",
+    answer: "You can call or text us directly at 586-709-2312 or submit our online estimate form. We provide prompt, clear, free estimates across Shelby Township and surrounding communities.",
   },
   {
     question: "Do you provide emergency tree removal services?",
@@ -20,7 +19,7 @@ export const faqConfig: FAQItem[] = [
   },
   {
     question: "How long has Unique Lawn Care LLC been in business?",
-    answer: "Unique Lawn Care LLC has been proudly serving local homeowners and businesses since 2003—celebrating over 22 years of quality service.",
+    answer: "Unique Lawn Care LLC has been proudly serving local homeowners and businesses since 2003—celebrating over 22 years of continuous local service.",
   },
   {
     question: "Are you hiring crew members?",

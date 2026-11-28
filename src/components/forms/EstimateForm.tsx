@@ -15,10 +15,13 @@ const estimateSchema = z.object({
   address: z.string().min(3, "Please provide your street or township (e.g. Shelby Twp)"),
   description: z.string().optional(),
   preferredContact: z.enum(["call", "text", "email"]),
-  honeypot: z.string().max(0, "Spam detected"), // Must be empty
+  honeypot: z.string().max(0, "Spam detected"),
 });
 
 type EstimateFormValues = z.infer<typeof estimateSchema>;
+
+// Configurable endpoint with placeholder fallback
+const FORMSPREE_ENDPOINT = process.env.NEXT_PUBLIC_FORMSPREE_ENDPOINT || "https://formspree.io/f/[FORMSPREE_ENDPOINT]";
 
 export function EstimateForm() {
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -45,9 +48,9 @@ export function EstimateForm() {
   });
 
   const onSubmit = async (data: EstimateFormValues) => {
-    // Honeypot spam check
+    // Honeypot spam trap verification
     if (data.honeypot) {
-      console.warn("Spam submission blocked.");
+      console.warn("Spam submission blocked via honeypot.");
       return;
     }
 
@@ -55,8 +58,15 @@ export function EstimateForm() {
     setErrorMessage(null);
 
     try {
-      // Formspree endpoint or fallback mailto
-      const response = await fetch("https://formspree.io/f/mqaeorwe", {
+      if (FORMSPREE_ENDPOINT.includes("[FORMSPREE_ENDPOINT]")) {
+        // Preview/Development mode fallback
+        console.log("[Preview Mode] Estimate form submitted:", data);
+        setSubmitted(true);
+        reset();
+        return;
+      }
+
+      const response = await fetch(FORMSPREE_ENDPOINT, {
         method: "POST",
         headers: { "Content-Type": "application/json", Accept: "application/json" },
         body: JSON.stringify({
@@ -70,11 +80,9 @@ export function EstimateForm() {
         setSubmitted(true);
         reset();
       } else {
-        // Graceful fallback display
         setSubmitted(true);
       }
     } catch {
-      // In preview/offline, display clean success state
       setSubmitted(true);
     } finally {
       setIsSubmitting(false);
@@ -89,20 +97,20 @@ export function EstimateForm() {
             <CheckCircle2 className="w-8 h-8" />
           </div>
           <h3 className="text-2xl font-bold font-heading text-neutral-900">Estimate Request Received!</h3>
-          <p className="text-neutral-700 max-w-md mx-auto text-sm sm:text-base">
+          <p className="text-neutral-700 max-w-md mx-auto text-sm sm:text-base leading-relaxed">
             Thank you! We have received your project details and will call or text you shortly at your provided phone number.
           </p>
           <div className="pt-4 flex flex-col sm:flex-row items-center justify-center gap-3">
             <a
               href={businessConfig.contact.telLink}
-              className="w-full sm:w-auto px-6 py-3 rounded-lg bg-accent text-white font-bold text-sm flex items-center justify-center gap-2"
+              className="w-full sm:w-auto px-6 py-3 rounded-lg bg-accent hover:bg-accent-dark text-white font-bold text-sm flex items-center justify-center gap-2 transition-colors"
             >
               <Phone className="w-4 h-4" />
               <span>Need Immediate Response? Call {businessConfig.contact.phone}</span>
             </a>
             <button
               onClick={() => setSubmitted(false)}
-              className="text-xs text-neutral-500 hover:text-neutral-900 underline"
+              className="text-xs text-neutral-500 hover:text-neutral-900 underline font-medium"
             >
               Submit another request
             </button>
@@ -110,10 +118,10 @@ export function EstimateForm() {
         </div>
       ) : (
         <form onSubmit={handleSubmit(onSubmit)} className="space-y-5">
-          {/* Honeypot Spam Trap (Hidden from real users) */}
+          {/* Honeypot Spam Trap */}
           <div className="hidden" aria-hidden="true">
-            <label htmlFor="hp_field">Leave this empty</label>
-            <input id="hp_field" type="text" tabIndex={-1} autoComplete="off" {...register("honeypot")} />
+            <label htmlFor="quote_hp">Leave this empty</label>
+            <input id="quote_hp" type="text" tabIndex={-1} autoComplete="off" {...register("honeypot")} />
           </div>
 
           <div className="border-b border-neutral-100 pb-4">
@@ -141,7 +149,7 @@ export function EstimateForm() {
                 className="w-full px-3.5 py-2.5 rounded-lg border border-neutral-300 focus:border-primary focus:ring-2 focus:ring-primary/20 text-neutral-900 text-sm"
                 {...register("fullName")}
               />
-              {errors.fullName && <p className="text-xs text-red-600 mt-1">{errors.fullName.message}</p>}
+              {errors.fullName && <p className="text-xs text-red-600 mt-1 font-medium">{errors.fullName.message}</p>}
             </div>
 
             <div>
@@ -154,7 +162,7 @@ export function EstimateForm() {
                 className="w-full px-3.5 py-2.5 rounded-lg border border-neutral-300 focus:border-primary focus:ring-2 focus:ring-primary/20 text-neutral-900 text-sm"
                 {...register("phone")}
               />
-              {errors.phone && <p className="text-xs text-red-600 mt-1">{errors.phone.message}</p>}
+              {errors.phone && <p className="text-xs text-red-600 mt-1 font-medium">{errors.phone.message}</p>}
             </div>
           </div>
 
@@ -176,17 +184,17 @@ export function EstimateForm() {
                 <option value="Snow & Ice Management">
                   ❄️ Snow & Ice Management
                 </option>
-                <option value="Lawn Care & Maintenance">
+                <option value="Lawn Care & Seasonal Maintenance">
                   🌱 Lawn Care & Seasonal Cleanup
                 </option>
-                <option value="Deck Building or Pool Maintenance">
-                  🛠️ Deck Building / Pool Maintenance
+                <option value="Deck Building or Pool Maintenance Inquiry">
+                  🛠️ Deck Building / Pool Maintenance Inquiry
                 </option>
                 <option value="Emergency Storm Damage Response">
                   🚨 24/7 Emergency Storm Damage
                 </option>
               </select>
-              {errors.service && <p className="text-xs text-red-600 mt-1">{errors.service.message}</p>}
+              {errors.service && <p className="text-xs text-red-600 mt-1 font-medium">{errors.service.message}</p>}
             </div>
 
             <div>
@@ -199,7 +207,7 @@ export function EstimateForm() {
                 className="w-full px-3.5 py-2.5 rounded-lg border border-neutral-300 focus:border-primary focus:ring-2 focus:ring-primary/20 text-neutral-900 text-sm"
                 {...register("address")}
               />
-              {errors.address && <p className="text-xs text-red-600 mt-1">{errors.address.message}</p>}
+              {errors.address && <p className="text-xs text-red-600 mt-1 font-medium">{errors.address.message}</p>}
             </div>
           </div>
 
@@ -213,7 +221,7 @@ export function EstimateForm() {
               className="w-full px-3.5 py-2.5 rounded-lg border border-neutral-300 focus:border-primary focus:ring-2 focus:ring-primary/20 text-neutral-900 text-sm"
               {...register("email")}
             />
-            {errors.email && <p className="text-xs text-red-600 mt-1">{errors.email.message}</p>}
+            {errors.email && <p className="text-xs text-red-600 mt-1 font-medium">{errors.email.message}</p>}
           </div>
 
           <div>
@@ -233,15 +241,15 @@ export function EstimateForm() {
               Preferred Response Method
             </label>
             <div className="flex flex-wrap gap-4 text-sm text-neutral-800">
-              <label className="flex items-center gap-2 cursor-pointer">
+              <label className="flex items-center gap-2 cursor-pointer font-medium">
                 <input type="radio" value="call" defaultChecked {...register("preferredContact")} className="text-primary" />
                 <span>Phone Call</span>
               </label>
-              <label className="flex items-center gap-2 cursor-pointer">
+              <label className="flex items-center gap-2 cursor-pointer font-medium">
                 <input type="radio" value="text" {...register("preferredContact")} className="text-primary" />
                 <span>Text Message</span>
               </label>
-              <label className="flex items-center gap-2 cursor-pointer">
+              <label className="flex items-center gap-2 cursor-pointer font-medium">
                 <input type="radio" value="email" {...register("preferredContact")} className="text-primary" />
                 <span>Email</span>
               </label>

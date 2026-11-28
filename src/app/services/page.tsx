@@ -1,7 +1,7 @@
 ﻿import React from "react";
 import { Metadata } from "next";
 import Link from "next/link";
-import { TreePine, Shovel, Snowflake, Scissors, Check, Phone, MessageSquare, ShieldCheck, ArrowRight } from "lucide-react";
+import { TreePine, Shovel, Snowflake, Scissors, Check, Phone, MessageSquare, ArrowRight } from "lucide-react";
 import { businessConfig } from "@/config/business";
 import { servicesConfig } from "@/config/services";
 
@@ -28,20 +28,14 @@ export default function ServicesPage() {
               Tree Removal, Landscaping & Property Services
             </h1>
             <p className="mt-4 text-base sm:text-lg text-neutral-300 leading-relaxed">
-              From hazardous crane and rigging tree removals by <strong className="text-white">Unique Tree Experts</strong> to
-              custom paver hardscaping and 24/7 winter snow management.
+              From hazardous bucket-lift tree removals by <strong className="text-white font-semibold">Unique Tree Experts</strong> to
+              custom paver hardscaping, retaining walls, and winter snow management.
             </p>
-            {businessConfig.flags.SHOW_INSURED && (
-              <div className="mt-5 inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-emerald-950/80 border border-emerald-700/50 text-emerald-200 text-xs font-semibold">
-                <ShieldCheck className="w-4 h-4 text-emerald-400 shrink-0" />
-                <span>{businessConfig.flags.INSURANCE_STATEMENT}</span>
-              </div>
-            )}
           </div>
         </div>
       </section>
 
-      {/* Main Priority Services (1. Tree Removal, 2. Landscaping, 3. Snow & Ice) */}
+      {/* Main Priority Services */}
       <section className="py-14 sm:py-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
           {featuredServices.map((service, index) => (
@@ -111,7 +105,7 @@ export default function ServicesPage() {
             </div>
           ))}
 
-          {/* 4. Secondary Service: Lawn Care (Smaller Card per Client Requirement) */}
+          {/* Secondary Service: Lawn Care */}
           {secondaryServices.map((service) => (
             <div
               key={service.id}
@@ -138,7 +132,7 @@ export default function ServicesPage() {
               <p className="text-sm text-neutral-700 mt-4 mb-4">{service.description}</p>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                 {service.features.map((feat) => (
-                  <div key={feat} className="flex items-center gap-2 text-xs text-neutral-700">
+                  <div key={feat} className="flex items-center gap-2 text-xs text-neutral-700 font-medium">
                     <Check className="w-3.5 h-3.5 text-accent shrink-0" />
                     <span>{feat}</span>
                   </div>
@@ -147,11 +141,11 @@ export default function ServicesPage() {
             </div>
           ))}
 
-          {/* 5. Single Small Line for Deck Building & Pool Maintenance */}
+          {/* Specialty Service Line */}
           <div className="p-4 rounded-lg bg-neutral-100 border border-neutral-200 text-center text-sm text-neutral-800 font-semibold">
-            Also available: Deck Building and Pool Maintenance.{" "}
+            Also available: Custom Deck Building and Pool Maintenance.{" "}
             <Link href="/contact" className="text-primary underline ml-1">
-              Inquire for details
+              Contact us for details
             </Link>
           </div>
         </div>

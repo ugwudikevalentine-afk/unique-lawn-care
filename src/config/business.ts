@@ -10,14 +10,17 @@
       active: boolean;
       description: string;
     };
+    /*
+    Future Divisions (Kept in config per specification, not displayed):
     pools: {
-      name: string;
-      active: boolean;
-    };
+      name: "Unique Pools & Spas",
+      active: false,
+    },
     decks: {
-      name: string;
-      active: boolean;
-    };
+      name: "Unique Deck Specialists",
+      active: false,
+    },
+    */
   };
   contact: {
     phone: string;
@@ -43,10 +46,11 @@
   };
   serviceAreas: {
     primary: string[];
-    // NOTE FOR CLIENT: Per client request, excluded from display: "Troy", "Birmingham", "Bloomfield Hills"
     excludedDisplay: string[];
   };
   flags: {
+    SHOW_PREVIEW_BANNER: boolean;
+    PREVIEW_BANNER_TEXT: string;
     SHOW_INSURED: boolean;
     INSURANCE_STATEMENT: string;
     DEFAULT_SEASON: "fall-winter" | "spring-summer";
@@ -61,17 +65,9 @@ export const businessConfig: BusinessConfig = {
   dbaDivisions: {
     tree: {
       name: "Unique Tree Experts",
-      tagline: "Professional & High-Risk Tree Removal Specialists",
+      tagline: "High-Risk Tree Removal & Precision Tree Care",
       active: true,
       description: "Dedicated tree division of Unique Lawn Care LLC handling high-risk tree removal, pruning, and emergency storm response.",
-    },
-    pools: {
-      name: "Unique Pools & Spas",
-      active: false, // Config ready for future division launch
-    },
-    decks: {
-      name: "Unique Deck Specialists",
-      active: false, // Config ready for future division launch
     },
   },
   contact: {
@@ -90,11 +86,11 @@ export const businessConfig: BusinessConfig = {
       googleMapsUrl: "https://maps.google.com/?q=52188+Van+Dyke+Ave+Suite+111+Shelby+Twp+MI+48316",
     },
     hours: "Call or text for a free estimate",
-    emergency: "24/7 emergency tree and snow/ice service",
+    emergency: "24/7 emergency tree and storm response",
   },
   social: {
-    googleReviewsUrl: "https://www.google.com/search?q=Unique+Lawn+Care+LLC+Shelby+Twp+MI",
-    facebookUrl: "https://www.facebook.com/search/top?q=Unique%20Lawn%20Care%20LLC",
+    googleReviewsUrl: "https://www.google.com/search?q=Unique+Lawn+Care+LLC+Shelby+Twp+MI", // [GOOGLE_REVIEWS_URL] placeholder
+    facebookUrl: "https://www.facebook.com/search/top?q=Unique%20Lawn%20Care%20LLC",       // [FACEBOOK_URL] placeholder
   },
   serviceAreas: {
     primary: [
@@ -107,8 +103,10 @@ export const businessConfig: BusinessConfig = {
     excludedDisplay: ["Troy", "Birmingham", "Bloomfield Hills"],
   },
   flags: {
-    SHOW_INSURED: false, // Set to true when client approves license/insurance display
-    INSURANCE_STATEMENT: "Unique Lawn Care LLC is insured for tree removal, including high-risk removal.",
+    SHOW_PREVIEW_BANNER: true,
+    PREVIEW_BANNER_TEXT: "Website preview. Not final.",
+    SHOW_INSURED: false, // Strict requirement: Leave false until certificate of insurance is verified
+    INSURANCE_STATEMENT: "",
     DEFAULT_SEASON: "fall-winter",
   },
 };

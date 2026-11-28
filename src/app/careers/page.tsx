@@ -1,5 +1,6 @@
 ﻿import React from "react";
 import { Metadata } from "next";
+import Image from "next/image";
 import { CheckCircle2, Truck, Clock, DollarSign, Phone, ShieldAlert } from "lucide-react";
 import { businessConfig } from "@/config/business";
 import { careersConfig } from "@/config/careers";
@@ -113,6 +114,23 @@ export default function CareersPage() {
             ))}
           </div>
 
+          {/* Authentic Crew Work Equipment Photo (Rule: Single work photo only if fits well) */}
+          <div className="max-w-3xl mx-auto mb-16 rounded-xl overflow-hidden border border-neutral-200 bg-white shadow-card">
+            <div className="relative aspect-[16/9] bg-neutral-900">
+              <Image
+                src="/images/unique-trailer-hedge-trimming.webp"
+                alt="Unique Lawn Care crew member trimming a tall privacy hedge from company equipment"
+                fill
+                loading="lazy"
+                sizes="(max-width: 1024px) 100vw, 800px"
+                className="object-cover"
+              />
+            </div>
+            <div className="p-4 bg-neutral-50 text-center text-xs text-neutral-600 font-medium">
+              Unique Lawn Care LLC field operations in Shelby Township & surrounding communities.
+            </div>
+          </div>
+
           {/* Application Form Section */}
           <div id="apply-form" className="max-w-3xl mx-auto scroll-mt-24">
             <div className="text-center mb-8">
@@ -128,6 +146,7 @@ export default function CareersPage() {
                 .
               </p>
             </div>
+
             <CareersForm />
           </div>
         </div>

@@ -2,7 +2,6 @@
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = "https://uniquelawncaremi.com";
-
   const routes = [
     "",
     "/services",
@@ -10,7 +9,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/careers",
     "/about",
     "/contact",
-    "/blog",
   ];
 
   return routes.map((route) => ({

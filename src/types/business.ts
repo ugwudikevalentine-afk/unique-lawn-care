@@ -10,14 +10,6 @@
       active: boolean;
       description: string;
     };
-    pools: {
-      name: string;
-      active: boolean;
-    };
-    decks: {
-      name: string;
-      active: boolean;
-    };
   };
   contact: {
     phone: string;
@@ -46,6 +38,8 @@
     excludedDisplay: string[];
   };
   flags: {
+    SHOW_PREVIEW_BANNER: boolean;
+    PREVIEW_BANNER_TEXT: string;
     SHOW_INSURED: boolean;
     INSURANCE_STATEMENT: string;
     DEFAULT_SEASON: "fall-winter" | "spring-summer";

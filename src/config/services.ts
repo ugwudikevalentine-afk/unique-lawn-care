@@ -11,7 +11,8 @@
   seasons: ("all" | "spring-summer" | "fall-winter")[];
   features: string[];
   ctaLabel: string;
-  image?: string;
+  image: string;
+  imageAlt: string;
 }
 
 export const servicesConfig: {
@@ -24,7 +25,7 @@ export const servicesConfig: {
       title: "Tree Removal & High-Risk Tree Services",
       name: "Tree Removal & High-Risk Tree Services",
       divisionBadge: "Unique Tree Experts",
-      tagline: "Precision cutting, crane work, and tight-space high-risk removals.",
+      tagline: "Precision cutting, bucket lift work, and tight-space high-risk removals.",
       shortDescription: "Specialized hazardous tree cutting, 24/7 storm damage clearing, and precision felling.",
       description: "Operated by our dedicated division, Unique Tree Experts. We specialize in complex, high-risk tree removals near structures, precision felling, storm damage clearance, and stump grinding with professional rigging equipment.",
       priority: 1,
@@ -38,15 +39,16 @@ export const servicesConfig: {
         "Deadwood Pruning & Canopy Thinning",
       ],
       ctaLabel: "Request Tree Removal Quote",
-      image: "/images/services/tree-removal.jpg",
+      image: "/images/roofline-tree-service.webp",
+      imageAlt: "Tree trimming and canopy clearing near residential roofline",
     },
     {
       id: "landscaping-hardscaping",
       title: "Landscaping & Custom Hardscaping",
       name: "Landscaping & Custom Hardscaping",
-      tagline: "Premium outdoor transformations, retaining walls, and custom stone installations.",
-      shortDescription: "Paver patios, structural retaining walls, bed installation, and complete property transformations.",
-      description: "Elevate your property with custom landscape design, paver patios, stone retaining walls, grading, and fresh bed redesigns engineered for durability and curb appeal across Macomb County.",
+      tagline: "Outdoor transformations, retaining walls, and stone installations.",
+      shortDescription: "Paver patios, structural retaining walls, bed installation, and property transformations.",
+      description: "Custom landscape design, paver patios, stone retaining walls, grading, and fresh bed redesigns engineered for durability across Macomb and Oakland County.",
       priority: 2,
       isFeatured: true,
       seasons: ["all", "spring-summer", "fall-winter"],
@@ -58,15 +60,16 @@ export const servicesConfig: {
         "Drainage Solutions & Sod Installation",
       ],
       ctaLabel: "Get a Landscaping Estimate",
-      image: "/images/services/landscaping.jpg",
+      image: "/images/patio-gazebo-stamped-concrete.webp",
+      imageAlt: "Stamped concrete backyard patio with gazebo pavilion",
     },
     {
       id: "snow-ice-management",
       title: "Commercial & Residential Snow & Ice Management",
       name: "Commercial & Residential Snow & Ice Management",
-      tagline: "Reliable, on-call clearing and salting during harsh Michigan winters.",
+      tagline: "Reliable, on-call clearing and salting during Michigan winter storms.",
       shortDescription: "Rapid snow plowing, dedicated salting, and 24/7 on-call dispatch throughout Shelby Twp.",
-      description: "Keep driveways, private roads, and commercial lots clear and safe. We provide rapid snow plowing, dedicated salting, and 24/7 on-call dispatch throughout Shelby Twp and surrounding townships.",
+      description: "Keep driveways, private roads, and commercial lots clear and safe. We provide rapid snow plowing, dedicated salting, and on-call dispatch throughout Shelby Twp and surrounding communities.",
       priority: 3,
       isFeatured: true,
       seasons: ["fall-winter"],
@@ -78,15 +81,16 @@ export const servicesConfig: {
         "Seasonal & Per-Push Service Agreements",
       ],
       ctaLabel: "Request Snow Service",
-      image: "/images/services/snow-removal.jpg",
+      image: "", // Clearly labeled placeholder in UI per strict photo rules (no fake stock photos)
+      imageAlt: "Snow management service placeholder",
     },
     {
       id: "lawn-care",
-      title: "Lawn Care & Maintenance",
-      name: "Lawn Care & Maintenance",
-      tagline: "Dedicated seasonal maintenance for our valued landscaping clients.",
+      title: "Lawn Care & Seasonal Maintenance",
+      name: "Lawn Care & Seasonal Maintenance",
+      tagline: "Dedicated seasonal maintenance for residential and commercial properties.",
       shortDescription: "Scheduled mowing, sharp edge trimming, spring & fall property cleanups.",
-      description: "Consistent, clean lawn maintenance, edging, aeration, and seasonal cleanup packages for residential and commercial properties.",
+      description: "Consistent lawn maintenance, edging, aeration, and seasonal cleanup packages for residential and commercial properties across Shelby Township and Washington Township.",
       priority: 4,
       isFeatured: false,
       seasons: ["spring-summer"],
@@ -97,11 +101,11 @@ export const servicesConfig: {
         "Mulch Replenishment & Bed Weeding",
       ],
       ctaLabel: "Schedule Maintenance",
-      image: "/images/services/lawn-care.jpg",
+      image: "/images/lawn-striping-front.webp",
+      imageAlt: "Manicured green front lawn with clean diagonal mowing stripes",
     },
   ],
-  additionalServicesNote: "Also available upon request: Custom Deck Building and Pool Maintenance Services.",
+  additionalServicesNote: "Contact us directly for custom outdoor project estimates.",
 };
 
-// Re-export for component compatibility
 export const services = servicesConfig.services;

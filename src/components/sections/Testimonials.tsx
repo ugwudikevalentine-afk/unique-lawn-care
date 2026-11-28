@@ -1,82 +1,49 @@
-"use client";
-import { Star, Quote } from "lucide-react";
-import AnimateOnScroll from "@/components/ui/AnimateOnScroll";
-import StaggerChildren from "@/components/ui/StaggerChildren";
+﻿import React from "react";
+import { MessageSquare, ExternalLink, MapPin } from "lucide-react";
+import { businessConfig } from "@/config/business";
 
-const testimonials = [
-  {
-    quote: "Oakline transformed our backyard completely. They were on time every day, cleaned up thoroughly, and the final lawn and flower beds exceeded our expectations.",
-    name: "Sarah & Mark T.",
-    location: "Raleigh, NC",
-    service: "Backyard Renovation",
-    rating: 5,
-  },
-  {
-    quote: "We've used Oakline for weekly lawn maintenance for over two years now. Never missed a day, edges are always crisp, and pricing is extremely reasonable.",
-    name: "David K.",
-    location: "Cary, NC",
-    service: "Weekly Lawn Care",
-    rating: 5,
-  },
-  {
-    quote: "From initial estimate to final mulch installation, communication was flawless. Honest contractors who take real pride in their work.",
-    name: "Rachel M.",
-    location: "Durham, NC",
-    service: "Mulch & Bed Design",
-    rating: 5,
-  },
-];
-
-export function Testimonials() {
+export function SampleReviews() {
   return (
-    <section className="py-16 lg:py-24 bg-neutral-50 dark:bg-neutral-800/50 transition-colors">
+    <section className="py-14 bg-white border-b border-neutral-200">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <AnimateOnScroll className="text-center max-w-2xl mx-auto">
-          <span className="text-sm font-heading font-bold uppercase tracking-wider text-primary dark:text-primary-light">
-            Testimonials
-          </span>
-          <h2 className="mt-2 text-3xl sm:text-4xl font-heading font-bold text-neutral-900 dark:text-white">
-            What Triangle Homeowners Say
+        <div className="bg-neutral-50 rounded-2xl border border-neutral-200 p-8 sm:p-12 text-center max-w-4xl mx-auto">
+          <h2 className="text-2xl sm:text-3xl font-extrabold font-heading text-neutral-900 tracking-tight">
+            Client Feedback & Verified Reviews
           </h2>
-          <p className="mt-3 text-neutral-600 dark:text-neutral-300">
-            Real feedback from satisfied clients in Raleigh, Durham, Cary, and Chapel Hill.
+          <p className="mt-3 text-neutral-700 text-sm sm:text-base max-w-2xl mx-auto leading-relaxed">
+            Proudly serving Shelby Township, Washington Township, Rochester, and Rochester Hills since {businessConfig.foundedYear}.
+            Visit our Google and Facebook pages to see feedback and project photos from local property owners.
           </p>
-        </AnimateOnScroll>
-
-        <StaggerChildren className="mt-12 grid grid-cols-1 md:grid-cols-3 gap-8">
-          {testimonials.map((t) => (
-            <div
-              key={t.name}
-              className="bg-white dark:bg-neutral-800 p-6 sm:p-8 rounded-2xl border border-neutral-200 dark:border-neutral-700 shadow-card dark:shadow-none flex flex-col justify-between"
+          <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-4">
+            <a
+              href={businessConfig.social.googleReviewsUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="w-full sm:w-auto px-6 py-3.5 rounded-lg bg-primary hover:bg-primary-dark text-white font-bold text-sm shadow transition-colors flex items-center justify-center gap-2"
             >
-              <div>
-                <div className="flex gap-1 text-amber-400">
-                  {Array.from({ length: t.rating }).map((_, i) => (
-                    <Star key={i} className="w-5 h-5 fill-current" />
-                  ))}
-                </div>
-                <p className="mt-4 text-sm text-neutral-700 dark:text-neutral-200 leading-relaxed italic">
-                  &ldquo;{t.quote}&rdquo;
-                </p>
-              </div>
-
-              <div className="mt-6 pt-4 border-t border-neutral-100 dark:border-neutral-700 flex items-center justify-between">
-                <div>
-                  <p className="text-sm font-heading font-bold text-neutral-900 dark:text-white">
-                    {t.name}
-                  </p>
-                  <p className="text-xs text-neutral-500 dark:text-neutral-400">
-                    {t.location}
-                  </p>
-                </div>
-                <span className="text-xs font-semibold px-2.5 py-1 bg-primary-lightest dark:bg-primary-dark/40 text-primary dark:text-primary-light rounded-full">
-                  {t.service}
-                </span>
-              </div>
-            </div>
-          ))}
-        </StaggerChildren>
+              <span>View Google Reviews</span>
+              <ExternalLink className="w-4 h-4" />
+            </a>
+            <a
+              href={businessConfig.social.facebookUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="w-full sm:w-auto px-6 py-3.5 rounded-lg bg-neutral-200 hover:bg-neutral-300 text-neutral-900 font-bold text-sm transition-colors flex items-center justify-center gap-2"
+            >
+              <span>View Facebook Page</span>
+              <ExternalLink className="w-4 h-4" />
+            </a>
+          </div>
+          <div className="mt-6 flex items-center justify-center gap-2 text-xs text-neutral-500 font-medium">
+            <MapPin className="w-4 h-4 text-accent" />
+            <span>Shelby Twp • Washington Twp • Rochester • Rochester Hills</span>
+          </div>
+        </div>
       </div>
     </section>
   );
+}
+
+export function Testimonials() {
+  return <SampleReviews />;
 }

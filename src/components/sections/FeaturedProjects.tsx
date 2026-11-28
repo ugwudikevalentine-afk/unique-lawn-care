@@ -1,6 +1,7 @@
 ﻿import React from "react";
+import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, Camera, MapPin, TreePine } from "lucide-react";
+import { ArrowRight, MapPin, TreePine } from "lucide-react";
 import { projectsConfig } from "@/config/projects";
 import { Project } from "@/types/projects";
 
@@ -32,18 +33,21 @@ export function FeaturedProjects() {
               key={project.id}
               className="bg-neutral-50 rounded-xl border border-neutral-200 overflow-hidden shadow-sm flex flex-col justify-between"
             >
-              <div className="aspect-video bg-neutral-100 border-b border-neutral-200 flex flex-col items-center justify-center p-4 text-center relative">
-                <Camera className="w-8 h-8 text-neutral-400 mb-1" />
-                <span className="px-2 py-0.5 rounded bg-amber-100 text-amber-900 text-[10px] font-bold uppercase">
-                  Replace with real photo
-                </span>
+              <div className="relative aspect-video bg-neutral-900">
+                <Image
+                  src={project.image}
+                  alt={project.alt}
+                  fill
+                  sizes="(max-width: 768px) 100vw, 33vw"
+                  className="object-cover"
+                />
                 {project.divisionBadge && (
-                  <span className="absolute top-2 left-2 px-2 py-0.5 rounded bg-primary text-white text-[10px] font-bold">
-                    {project.divisionBadge}
+                  <span className="absolute top-2 left-2 px-2 py-0.5 rounded bg-primary text-white text-[10px] font-bold flex items-center gap-1">
+                    <TreePine className="w-3 h-3 text-emerald-400" />
+                    <span>{project.divisionBadge}</span>
                   </span>
                 )}
               </div>
-
               <div className="p-5">
                 <div className="flex items-center justify-between text-xs text-neutral-500 mb-2">
                   <span className="font-bold text-primary uppercase">{project.category}</span>

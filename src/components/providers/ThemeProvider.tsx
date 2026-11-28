@@ -1,4 +1,5 @@
-"use client";
+﻿"use client";
+
 import { createContext, useContext, useEffect, useState, ReactNode } from "react";
 
 type Theme = "light" | "dark" | "system";
@@ -24,7 +25,7 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     setMounted(true);
-    const saved = localStorage.getItem("oakline-theme") as Theme | null;
+    const saved = localStorage.getItem("unique-theme") as Theme | null;
     if (saved) setTheme(saved);
   }, []);
 
@@ -41,8 +42,7 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
       setResolved(isDark ? "dark" : "light");
     };
     apply();
-    localStorage.setItem("oakline-theme", theme);
-
+    localStorage.setItem("unique-theme", theme);
     const handler = () => apply();
     mq.addEventListener("change", handler);
     return () => mq.removeEventListener("change", handler);

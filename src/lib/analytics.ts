@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 type EventName =
   | "click_phone"
@@ -14,14 +14,12 @@ interface EventProps {
 export function trackEvent(name: EventName, properties?: EventProps) {
   if (typeof window === "undefined") return;
 
-  // Development logging
   if (process.env.NODE_ENV === "development") {
     console.log(`[Analytics Event]: ${name}`, properties || {});
   }
 
-  // Window custom event dispatcher for external providers (GA4, Plausible, PostHog, Vercel)
   try {
-    const event = new CustomEvent("oakline_analytics", {
+    const event = new CustomEvent("unique_analytics", {
       detail: { name, properties, timestamp: new Date().toISOString() },
     });
     window.dispatchEvent(event);

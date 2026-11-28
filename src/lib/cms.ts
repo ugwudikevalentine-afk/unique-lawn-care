@@ -5,7 +5,6 @@ import { Project } from "@/types/projects";
 
 // Sanity CMS is intentionally dormant per client configuration (Static Config Mode).
 // All functions safely return static configuration data without external network calls.
-
 export async function getServices(): Promise<ServiceItem[]> {
   return servicesConfig.services;
 }
