@@ -1,43 +1,45 @@
-"use client";
-import { MapPin } from "lucide-react";
+﻿import React from "react";
+import { MapPin, ShieldCheck, TreePine } from "lucide-react";
 import { businessConfig } from "@/config/business";
-import { SectionContainer } from "@/components/layout/SectionContainer";
-import AnimateOnScroll from "@/components/ui/AnimateOnScroll";
 
 export function ServiceArea() {
   return (
-    <SectionContainer variant="white">
-      <div className="max-w-3xl mx-auto text-center">
-        <AnimateOnScroll>
-          <div className="w-14 h-14 rounded-full bg-primary-lightest dark:bg-primary-dark/40 flex items-center justify-center mx-auto mb-6">
-            <MapPin className="h-7 w-7 text-primary dark:text-primary-light" aria-hidden="true" />
-          </div>
-          <p className="text-sm font-semibold tracking-widest uppercase text-primary dark:text-primary-light mb-3">
-            Service Area
-          </p>
-          <h2 className="font-heading text-3xl md:text-4xl font-bold text-neutral-900 dark:text-white mb-4">
-            Proudly Serving the Triangle
-          </h2>
-          <p className="text-neutral-700 dark:text-neutral-300 text-lg leading-relaxed mb-8">
-            We provide residential landscaping services throughout the
-            Raleigh-Durham-Chapel Hill area. If you are nearby and not sure
-            whether we cover your neighborhood, just reach out.
-          </p>
-        </AnimateOnScroll>
+    <section className="py-14 sm:py-18 bg-white border-b border-neutral-200">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="bg-neutral-50 rounded-2xl border border-neutral-200 p-8 sm:p-12">
+          <div className="max-w-3xl mx-auto text-center space-y-4">
+            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded bg-primary-light text-primary text-xs font-bold uppercase tracking-wider">
+              <MapPin className="w-3.5 h-3.5" />
+              <span>Local Service Region</span>
+            </div>
 
-        <AnimateOnScroll delay={0.15}>
-          <div className="flex flex-wrap justify-center gap-2.5">
-            {businessConfig.serviceArea.map((area) => (
-              <span
-                key={area}
-                className="inline-block px-4 py-2 bg-neutral-50 dark:bg-neutral-800 border border-neutral-200 dark:border-neutral-700 rounded-full text-sm font-medium text-neutral-700 dark:text-neutral-200"
-              >
-                {area}
-              </span>
-            ))}
+            <h2 className="text-2xl sm:text-3xl font-extrabold font-heading text-neutral-900">
+              Serving Shelby Township & Surrounding Communities
+            </h2>
+
+            <p className="text-sm sm:text-base text-neutral-700 leading-relaxed">
+              Operating locally since {businessConfig.foundedYear}. Our tree division, Unique Tree Experts, and landscaping crews
+              provide prompt on-site estimates across:
+            </p>
+
+            <div className="pt-2 flex flex-wrap items-center justify-center gap-2.5">
+              {businessConfig.serviceAreas.primary.map((area: string) => (
+                <span
+                  key={area}
+                  className="px-4 py-2 rounded-lg bg-white border border-neutral-200 text-xs sm:text-sm font-bold text-neutral-800 shadow-sm"
+                >
+                  {area}
+                </span>
+              ))}
+            </div>
+
+            <p className="text-xs text-neutral-500 pt-2 flex items-center justify-center gap-1">
+              <ShieldCheck className="w-4 h-4 text-accent" />
+              <span>Call or text {businessConfig.contact.phone} for prompt local scheduling</span>
+            </p>
           </div>
-        </AnimateOnScroll>
+        </div>
       </div>
-    </SectionContainer>
+    </section>
   );
 }

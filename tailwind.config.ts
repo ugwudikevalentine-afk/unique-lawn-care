@@ -1,7 +1,7 @@
-import type { Config } from "tailwindcss";
+﻿import type { Config } from "tailwindcss";
 
 const config: Config = {
-  darkMode: 'class',
+  // Light mode only per client requirement (dark mode disabled)
   content: [
     "./src/pages/**/*.{js,ts,jsx,tsx,mdx}",
     "./src/components/**/*.{js,ts,jsx,tsx,mdx}",
@@ -11,27 +11,30 @@ const config: Config = {
     extend: {
       colors: {
         primary: {
-          DEFAULT: "#2D6A4F",
-          dark: "#1B4332",
-          light: "#95D5B2",
-          lightest: "#D8F3DC",
-        },
-        neutral: {
-          900: "#1A1A2E",
-          700: "#3D3D5C",
-          400: "#8D8DA8",
-          200: "#E8E8EF",
-          50: "#F7F7FA",
-          0: "#FFFFFF",
+          DEFAULT: "#1F3A8A", // Deep Blue matching client's blue tree logo
+          dark: "#172554",    // High-contrast hover navy
+          light: "#DBEAFE",   // Soft blue tint for badges/highlights
+          lightest: "#EFF6FF",
         },
         accent: {
-          warm: "#E8DCC8",
+          DEFAULT: "#2E7D32", // Client Green accent
+          dark: "#1B5E20",
+          light: "#DCFCE7",
+          warm: "#F1F5F9",
+        },
+        neutral: {
+          900: "#0F172A", // Crisp Slate 900 for high readability
+          700: "#334155", // Strong Slate 700 for body/secondary text
+          400: "#64748B", // Accessible muted text
+          200: "#E2E8F0", // Clean structural borders
+          50: "#F8FAFC",  // Off-white background surface
+          0: "#FFFFFF",   // Pure white surface
         },
         semantic: {
-          success: "#2D6A4F",
-          error: "#C1292E",
-          warning: "#E09F3E",
-          info: "#457B9D",
+          success: "#2E7D32",
+          error: "#DC2626",
+          warning: "#D97706",
+          info: "#1F3A8A",
         },
       },
       fontFamily: {
@@ -42,9 +45,9 @@ const config: Config = {
         card: "0.5rem",
       },
       boxShadow: {
-        card: "0 1px 3px rgba(0, 0, 0, 0.08)",
-        "card-hover": "0 4px 12px rgba(0, 0, 0, 0.12)",
-        elevated: "0 8px 24px rgba(0, 0, 0, 0.12)",
+        card: "0 1px 3px rgba(15, 23, 42, 0.08)",
+        "card-hover": "0 6px 16px rgba(15, 23, 42, 0.12)",
+        elevated: "0 10px 25px rgba(15, 23, 42, 0.14)",
       },
       transitionTimingFunction: {
         "out-expo": "cubic-bezier(0.16, 1, 0.3, 1)",

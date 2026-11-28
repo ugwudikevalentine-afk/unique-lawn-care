@@ -1,54 +1,55 @@
-import { Project } from '@/types/projects';
+﻿import { Project } from "@/types/projects";
 
-export const projectCategories = ['all', 'hardscaping', 'lighting', 'lawn-care', 'drainage'];
-
-export const projects: Project[] = [
+export const projectsConfig: Project[] = [
   {
-    id: 'custom-paver-patio',
-    title: 'Hardscape & Outdoor Living Concept',
-    category: 'hardscaping',
-    location: 'Sample Concept — Raleigh, NC',
-    scope: '350 sq ft paver patio, stone fire pit, and seating wall installation concept.',
-    description: 'Sample pavers patio design concept with integrated seating wall and fire pit.',
-    images: [
-      'https://images.unsplash.com/photo-1585320806297-9794b3e4eeae?auto=format&fit=crop&w=1200&q=80',
-    ],
+    id: "tree-removal-shelby-twp",
+    title: "Hazardous Oak Tree Removal Near Residence",
+    category: "Tree Removal",
+    location: "Shelby Township, MI",
+    divisionBadge: "Unique Tree Experts",
+    description: "High-risk large oak removal in a confined backyard setting with zero lawn or structural disturbance.",
+    scope: "Precision sectional rigging, complete stump grinding, and site cleanup.",
+    images: ["/images/projects/placeholder-tree-1.jpg"],
     featured: true,
   },
   {
-    id: 'architectural-lighting',
-    title: 'Architectural Landscape Lighting Concept',
-    category: 'lighting',
-    location: 'Sample Concept — Cary, NC',
-    scope: '12-fixture low-voltage LED pathway and accent lighting system concept.',
-    description: 'Low-voltage LED lighting arrangement highlighting stone pathways and mature trees.',
-    images: [
-      'https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=1200&q=80',
-    ],
+    id: "paver-patio-washington-twp",
+    title: "Custom Paver Patio & Retaining Wall",
+    category: "Landscaping & Hardscaping",
+    location: "Washington Township, MI",
+    description: "Complete outdoor living area featuring tiered stone retaining walls and durable natural pavers.",
+    scope: "Excavation, base compaction, retaining wall construction, and integrated bed plantings.",
+    images: ["/images/projects/placeholder-landscape-1.jpg"],
     featured: true,
   },
   {
-    id: 'turf-renovation',
-    title: 'Bermuda Turf Renovation Concept',
-    category: 'lawn-care',
-    location: 'Sample Concept — Wake Forest, NC',
-    scope: 'Core aeration, compost top-dressing, and overseeding concept across 10,000 sq ft.',
-    description: 'Aeration, overseeding, and soil conditioning transformation concept.',
-    images: [
-      'https://images.unsplash.com/photo-1592417817098-8fd3d9eb14a5?auto=format&fit=crop&w=1200&q=80',
-    ],
+    id: "commercial-snow-rochester",
+    title: "Commercial Lot Snow & Ice Clearing",
+    category: "Snow & Ice Management",
+    location: "Rochester Hills, MI",
+    description: "Rapid on-call winter storm response, continuous lot plowing, and preventative salting.",
+    scope: "Zero-tolerance ice management, truck plowing, and commercial walkway salting.",
+    images: ["/images/projects/placeholder-snow-1.jpg"],
     featured: true,
   },
   {
-    id: 'french-drain-system',
-    title: 'Yard Drainage Solution Concept',
-    category: 'drainage',
-    location: 'Sample Concept — Durham, NC',
-    scope: '120 ft French drain with catch basin and downspout discharge concept.',
-    description: 'Underground French drain and catch basin installation concept to mitigate water pooling.',
-    images: [
-      'https://images.unsplash.com/photo-1416879595882-3373a0480b5b?auto=format&fit=crop&w=1200&q=80',
-    ],
+    id: "emergency-storm-clearing",
+    title: "Emergency Storm Damage Tree Removal",
+    category: "Tree Removal",
+    location: "Rochester, MI",
+    divisionBadge: "Unique Tree Experts",
+    description: "Emergency 24/7 crane and rigging service to safely extract a fallen branch from roofline.",
+    scope: "Emergency limb extraction, safety pruning, and debris haul-away.",
+    images: ["/images/projects/placeholder-tree-2.jpg"],
     featured: false,
   },
+];
+
+// Re-exports for component compatibility
+export const projects = projectsConfig;
+export const projectCategories = [
+  "All",
+  "Tree Removal",
+  "Landscaping & Hardscaping",
+  "Snow & Ice Management",
 ];

@@ -1,129 +1,119 @@
-"use client";
-import { useState } from "react";
-import Image from "next/image";
-import { MapPin, Eye } from "lucide-react";
-import AnimateOnScroll from "@/components/ui/AnimateOnScroll";
-import StaggerChildren from "@/components/ui/StaggerChildren";
-import { CTABanner } from "@/components/sections/CTABanner";
-import { projects, projectCategories } from "@/config/projects";
-import { Project } from "@/types/projects";
-import { ProjectDetailModal } from "@/components/sections/ProjectDetailModal";
+﻿import React from "react";
+import { Metadata } from "next";
+import Link from "next/link";
+import { Camera, ExternalLink, MapPin, TreePine, Phone } from "lucide-react";
+import { businessConfig } from "@/config/business";
+import { projectsConfig } from "@/config/projects";
 
-const fallbackUnsplashImages = [
-  "https://images.unsplash.com/photo-1585320806297-9794b3e4eeae?auto=format&fit=crop&w=1200&q=80",
-  "https://images.unsplash.com/photo-1416879595882-3373a0480b5b?auto=format&fit=crop&w=1200&q=80",
-  "https://images.unsplash.com/photo-1459411552884-841db9b3cc2a?auto=format&fit=crop&w=1200&q=80",
-  "https://images.unsplash.com/photo-1592417817098-8fd3d9eb14a5?auto=format&fit=crop&w=1200&q=80",
-];
+export const metadata: Metadata = {
+  title: `Recent Projects & Work Gallery | ${businessConfig.name}`,
+  description: `Real tree removal, landscaping, and snow management work by ${businessConfig.name} and Unique Tree Experts across Shelby Township, MI.`,
+};
 
 export default function ProjectsPage() {
-  const [selectedCategory, setSelectedCategory] = useState("All");
-  const [activeProject, setActiveProject] = useState<Project | null>(null);
-
-  const filteredProjects =
-    selectedCategory === "All"
-      ? projects
-      : projects.filter((p) => p.category === selectedCategory);
-
   return (
-    <div className="bg-white dark:bg-neutral-900 transition-colors">
+    <div className="bg-neutral-50 min-h-screen">
       {/* Header */}
-      <section className="bg-primary-dark text-white py-16 lg:py-20 text-center">
+      <section className="bg-neutral-900 text-white py-14 sm:py-18 border-b border-neutral-800">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <AnimateOnScroll>
-            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-heading font-bold">
-              Our Work Portfolio
+          <div className="max-w-3xl">
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary text-white text-xs font-bold uppercase tracking-wider mb-3">
+              <Camera className="w-3.5 h-3.5 text-accent-light" />
+              <span>Local Macomb County Work</span>
+            </span>
+            <h1 className="text-3xl sm:text-5xl font-black font-heading tracking-tight text-white">
+              Our Project Portfolio
             </h1>
-            <p className="mt-4 text-lg text-white/80 max-w-2xl mx-auto">
-              Explore completed landscaping, lawn care, and garden bed transformations across the Raleigh-Durham area.
+            <p className="mt-4 text-base sm:text-lg text-neutral-300">
+              We showcase only real jobs completed by our crew in Shelby Township, Washington Township, Rochester, and Rochester Hills.
             </p>
-          </AnimateOnScroll>
+          </div>
         </div>
       </section>
 
-      {/* Gallery Section */}
-      <section className="py-12 lg:py-20">
+      {/* Gallery Grid */}
+      <section className="py-14 sm:py-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          {/* Category Filter Pills */}
-          <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-3 mb-10 sm:mb-14">
-            {projectCategories.map((cat) => {
-              const active = selectedCategory === cat;
-              return (
-                <button
-                  key={cat}
-                  onClick={() => setSelectedCategory(cat)}
-                  className={`px-4 py-2 text-xs sm:text-sm font-semibold rounded-full transition-all focus:outline-none focus:ring-2 focus:ring-primary ${
-                    active
-                      ? "bg-primary text-white shadow-sm"
-                      : "bg-neutral-100 dark:bg-neutral-800 text-neutral-700 dark:text-neutral-200 hover:bg-neutral-200 dark:hover:bg-neutral-700"
-                  }`}
-                >
-                  {cat}
-                </button>
-              );
-            })}
-          </div>
-
-          {/* Grid */}
-          <StaggerChildren className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {filteredProjects.map((p, idx) => {
-              const imgSrc = fallbackUnsplashImages[idx % fallbackUnsplashImages.length];
-
-              return (
-                <div
-                  key={p.id}
-                  onClick={() => setActiveProject(p)}
-                  className="group cursor-pointer bg-neutral-50 dark:bg-neutral-800 rounded-2xl overflow-hidden border border-neutral-200 dark:border-neutral-700 shadow-card dark:shadow-none hover:shadow-card-hover transition-all flex flex-col"
-                >
-                  <div className="relative h-60 w-full overflow-hidden">
-                    <Image
-                      src={imgSrc}
-                      alt={p.title}
-                      fill
-                      className="object-cover group-hover:scale-105 transition-transform duration-500"
-                    />
-                    <span className="absolute top-3 left-3 px-2.5 py-1 text-xs font-semibold bg-white/90 dark:bg-neutral-900/90 text-neutral-900 dark:text-white rounded-full shadow-sm">
-                      {p.category}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+            {projectsConfig.map((project) => (
+              <div
+                key={project.id}
+                className="bg-white rounded-xl border border-neutral-200 overflow-hidden shadow-sm flex flex-col justify-between"
+              >
+                <div>
+                  {/* Explicit Real-Photo Placeholder Box (No Stock Photos) */}
+                  <div className="aspect-video bg-neutral-100 border-b border-neutral-200 flex flex-col items-center justify-center p-6 text-center relative">
+                    <Camera className="w-10 h-10 text-neutral-400 mb-2" />
+                    <span className="px-3 py-1 rounded bg-amber-100 text-amber-900 border border-amber-300 text-xs font-bold uppercase tracking-wide">
+                      Replace with real photo
                     </span>
-                    <div className="absolute inset-0 bg-primary-dark/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
-                      <span className="px-4 py-2 bg-white text-neutral-900 text-xs font-bold rounded-lg shadow-md flex items-center gap-2">
-                        <Eye className="w-4 h-4 text-primary" />
-                        View Details
+                    <p className="text-xs text-neutral-500 mt-2 max-w-xs">
+                      Place client&apos;s real Google/Facebook job photo at:{" "}
+                      <code className="text-neutral-700 font-mono bg-white px-1 py-0.5 rounded border">
+                        /public{project.images[0]}
+                      </code>
+                    </p>
+                    {project.divisionBadge && (
+                      <span className="absolute top-3 left-3 px-2.5 py-1 rounded bg-primary text-white text-xs font-bold flex items-center gap-1">
+                        <TreePine className="w-3 h-3 text-accent-light" />
+                        <span>{project.divisionBadge}</span>
+                      </span>
+                    )}
+                  </div>
+
+                  <div className="p-6">
+                    <div className="flex items-center justify-between text-xs text-neutral-500 font-semibold mb-2">
+                      <span className="text-primary font-bold uppercase">{project.category}</span>
+                      <span className="flex items-center gap-1">
+                        <MapPin className="w-3.5 h-3.5 text-accent" />
+                        {project.location}
                       </span>
                     </div>
-                  </div>
 
-                  <div className="p-6 flex-1 flex flex-col justify-between">
-                    <div>
-                      <div className="flex items-center gap-1.5 text-xs text-neutral-500 dark:text-neutral-400">
-                        <MapPin className="w-3.5 h-3.5 text-primary dark:text-primary-light" />
-                        <span>{p.location}</span>
-                      </div>
-                      <h2 className="mt-2 text-xl font-heading font-bold text-neutral-900 dark:text-white">
-                        {p.title}
-                      </h2>
-                      <p className="mt-2 text-sm text-neutral-600 dark:text-neutral-300 line-clamp-2">
-                        {p.description}
-                      </p>
-                    </div>
+                    <h2 className="text-xl font-bold font-heading text-neutral-900 mb-2">
+                      {project.title}
+                    </h2>
+                    <p className="text-sm text-neutral-700 mb-4">{project.description}</p>
+                    <p className="text-xs text-neutral-600 bg-neutral-50 p-3 rounded-lg border border-neutral-200">
+                      <strong className="text-neutral-900">Job Scope:</strong> {project.scope}
+                    </p>
                   </div>
                 </div>
-              );
-            })}
-          </StaggerChildren>
+              </div>
+            ))}
+          </div>
+
+          {/* Direct Links to Live Google & Facebook Photo Feeds */}
+          <div className="mt-12 bg-white rounded-xl border border-neutral-200 p-8 text-center max-w-3xl mx-auto">
+            <h3 className="text-xl font-bold font-heading text-neutral-900">
+              See More Real Job Photos on Google & Facebook
+            </h3>
+            <p className="text-sm text-neutral-600 mt-2 mb-6">
+              Browse our latest tree removals, crane work, and landscaping projects posted directly from the field.
+            </p>
+            <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
+              <a
+                href={businessConfig.social.googleReviewsUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-full sm:w-auto px-6 py-3 rounded-lg bg-primary hover:bg-primary-dark text-white font-bold text-sm flex items-center justify-center gap-2"
+              >
+                <span>View Photos on Google</span>
+                <ExternalLink className="w-4 h-4" />
+              </a>
+              <a
+                href={businessConfig.social.facebookUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-full sm:w-auto px-6 py-3 rounded-lg bg-neutral-200 hover:bg-neutral-300 text-neutral-900 font-bold text-sm flex items-center justify-center gap-2"
+              >
+                <span>View Photos on Facebook</span>
+                <ExternalLink className="w-4 h-4" />
+              </a>
+            </div>
+          </div>
         </div>
       </section>
-
-      {/* Modal */}
-      {activeProject && (
-        <ProjectDetailModal
-          project={activeProject}
-          onClose={() => setActiveProject(null)}
-        />
-      )}
-
-      {/* CTA Banner */}
-      <CTABanner />
     </div>
   );
 }

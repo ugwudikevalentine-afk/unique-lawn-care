@@ -1,41 +1,34 @@
+﻿import React from "react";
 import { businessConfig } from "@/config/business";
 
 export function LocalBusinessJsonLd() {
-  const data = {
+  const schema = {
     "@context": "https://schema.org",
-    "@type": "LandscapingBusiness",
+    "@type": "HomeAndConstructionBusiness",
     name: businessConfig.name,
-    description: businessConfig.description,
-    telephone: `+1${businessConfig.phone}`,
-    email: businessConfig.email,
-    areaServed: businessConfig.serviceArea.map((city) => ({
-      "@type": "City",
-      name: city,
-    })),
+    legalName: businessConfig.legalName,
+    telephone: businessConfig.contact.phone,
+    email: businessConfig.contact.email,
     address: {
       "@type": "PostalAddress",
-      addressRegion: "NC",
+      streetAddress: businessConfig.contact.address.street + ", " + businessConfig.contact.address.suite,
+      addressLocality: businessConfig.contact.address.city,
+      addressRegion: businessConfig.contact.address.state,
+      postalCode: businessConfig.contact.address.zip,
       addressCountry: "US",
-      addressLocality: "Raleigh",
     },
-    openingHoursSpecification: businessConfig.hours.map((h) => ({
-      "@type": "OpeningHoursSpecification",
-      dayOfWeek: h.day.includes("Monday")
-        ? ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"]
-        : h.day.includes("Saturday")
-          ? ["Saturday"]
-          : ["Sunday"],
-      opens: h.hours === "Closed" ? "" : h.hours.split(" - ")[0],
-      closes: h.hours === "Closed" ? "" : h.hours.split(" - ")[1],
-    })),
-    priceRange: "$$",
-    url: businessConfig.seo.siteUrl,
+    areaServed: businessConfig.serviceAreas.primary,
+    foundingDate: "2003",
+    sameAs: [
+      businessConfig.social.googleReviewsUrl,
+      businessConfig.social.facebookUrl,
+    ],
   };
 
   return (
     <script
       type="application/ld+json"
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(data) }}
+      dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
     />
   );
 }

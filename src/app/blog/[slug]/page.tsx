@@ -1,96 +1,93 @@
-import Image from "next/image";
-import Link from "next/link";
+﻿import React from "react";
+import { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { ArrowLeft, Calendar, Clock, CheckCircle } from "lucide-react";
+import Link from "next/link";
+import { ArrowLeft, Clock, Calendar, Phone, TreePine } from "lucide-react";
 import { blogPosts } from "@/config/blog";
+import { businessConfig } from "@/config/business";
 import { CTABanner } from "@/components/sections/CTABanner";
 
-export function generateStaticParams() {
-  return blogPosts.map((post) => ({ slug: post.slug }));
+interface Props {
+  params: Promise<{ slug: string }>;
 }
 
-export function generateMetadata({ params }: { params: { slug: string } }) {
-  const post = blogPosts.find((p) => p.slug === params.slug);
-  if (!post) return {};
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { slug } = await params;
+  const post = blogPosts.find((p) => p.slug === slug);
+  if (!post) return { title: "Post Not Found" };
+
   return {
-    title: post.title,
+    title: `${post.title} | ${businessConfig.name}`,
     description: post.excerpt,
   };
 }
 
-export default function BlogPostPage({ params }: { params: { slug: string } }) {
-  const post = blogPosts.find((p) => p.slug === params.slug);
+export default async function BlogPostPage({ params }: Props) {
+  const { slug } = await params;
+  const post = blogPosts.find((p) => p.slug === slug);
 
   if (!post) {
     notFound();
   }
 
   return (
-    <div className="bg-white dark:bg-neutral-900 transition-colors">
-      <article className="py-12 lg:py-20 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-        <Link
-          href="/blog"
-          className="inline-flex items-center gap-2 text-sm font-semibold text-primary dark:text-primary-light hover:underline mb-8"
-        >
-          <ArrowLeft className="w-4 h-4" /> Back to Articles
-        </Link>
+    <article className="bg-white min-h-screen">
+      <div className="bg-neutral-900 text-white py-12 border-b border-neutral-800">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6">
+          <Link
+            href="/blog"
+            className="inline-flex items-center gap-1.5 text-xs text-neutral-400 hover:text-white mb-6 transition-colors"
+          >
+            <ArrowLeft className="w-4 h-4" />
+            <span>Back to All Articles</span>
+          </Link>
 
-        <span className="inline-block px-3 py-1 text-xs font-semibold bg-primary-lightest dark:bg-primary-dark/40 text-primary dark:text-primary-light rounded-full mb-4">
-          {post.category}
-        </span>
+          <div className="flex items-center gap-4 text-xs text-emerald-400 mb-3">
+            <span className="flex items-center gap-1">
+              <Calendar className="w-3.5 h-3.5" />
+              {post.date}
+            </span>
+            <span className="flex items-center gap-1">
+              <Clock className="w-3.5 h-3.5" />
+              {post.readTime}
+            </span>
+          </div>
 
-        <h1 className="text-3xl sm:text-4xl lg:text-5xl font-heading font-bold text-neutral-900 dark:text-white leading-tight">
-          {post.title}
-        </h1>
-
-        <div className="flex items-center gap-6 mt-4 pb-8 border-b border-neutral-200 dark:border-neutral-800 text-sm text-neutral-500 dark:text-neutral-400">
-          <span className="flex items-center gap-1.5">
-            <Calendar className="w-4 h-4 text-primary dark:text-primary-light" />
-            {post.date}
-          </span>
-          <span className="flex items-center gap-1.5">
-            <Clock className="w-4 h-4 text-primary dark:text-primary-light" />
-            {post.readTime}
-          </span>
-        </div>
-
-        <div className="relative h-80 sm:h-[450px] w-full rounded-2xl overflow-hidden my-8 shadow-elevated">
-          <Image
-            src={post.image}
-            alt={post.title}
-            fill
-            priority
-            sizes="(max-width: 1024px) 100vw, 800px"
-            className="object-cover"
-          />
-        </div>
-
-        <div className="space-y-6 text-base sm:text-lg text-neutral-700 dark:text-neutral-300 leading-relaxed font-body">
-          {post.content.map((paragraph, i) => (
-            <p key={i}>{paragraph}</p>
-          ))}
-        </div>
-
-        <div className="mt-12 p-6 sm:p-8 rounded-2xl bg-neutral-50 dark:bg-neutral-800 border border-neutral-200 dark:border-neutral-700">
-          <h3 className="text-xl font-heading font-bold text-neutral-900 dark:text-white flex items-center gap-2">
-            <CheckCircle className="w-5 h-5 text-primary dark:text-primary-light" />
-            Need help with your yard in Raleigh-Durham?
-          </h3>
-          <p className="mt-2 text-sm text-neutral-600 dark:text-neutral-300">
-            Oakline Outdoor Co. provides professional lawn care, core aeration, mulching, and landscape design across the Triangle.
+          <h1 className="text-3xl sm:text-5xl font-black font-heading tracking-tight text-white leading-tight">
+            {post.title}
+          </h1>
+          <p className="mt-4 text-base sm:text-lg text-neutral-300">
+            {post.excerpt}
           </p>
-          <div className="mt-5">
-            <Link
-              href="/contact"
-              className="inline-block px-5 py-2.5 bg-primary hover:bg-primary-dark text-white text-sm font-semibold rounded-lg shadow-sm transition-all"
+        </div>
+      </div>
+
+      <div className="max-w-4xl mx-auto px-4 sm:px-6 py-12">
+        <div className="prose max-w-none text-neutral-800 space-y-6 text-base leading-relaxed">
+          {post.content.map((paragraph, index) => (
+            <p key={index}>{paragraph}</p>
+          ))}
+
+          <div className="p-6 rounded-xl bg-neutral-50 border border-neutral-200 my-8">
+            <h3 className="text-lg font-bold font-heading text-neutral-900 mb-2 flex items-center gap-2">
+              <TreePine className="w-5 h-5 text-accent" />
+              <span>Need Free Tree or Landscaping Evaluation?</span>
+            </h3>
+            <p className="text-sm text-neutral-700 mb-4">
+              Unique Lawn Care LLC and Unique Tree Experts offer free estimates across Shelby Township, Washington Township, Rochester, and Rochester Hills.
+            </p>
+            <a
+              href={businessConfig.contact.telLink}
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-primary text-white font-bold text-sm"
             >
-              Get a Free On-Site Estimate
-            </Link>
+              <Phone className="w-4 h-4 text-accent-light" />
+              <span>Call or Text {businessConfig.contact.phone}</span>
+            </a>
           </div>
         </div>
-      </article>
+      </div>
 
       <CTABanner />
-    </div>
+    </article>
   );
 }

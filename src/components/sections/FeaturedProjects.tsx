@@ -1,95 +1,65 @@
-"use client";
+﻿import React from "react";
 import Link from "next/link";
-import Image from "next/image";
-import { ArrowRight, MapPin } from "lucide-react";
-import AnimateOnScroll from "@/components/ui/AnimateOnScroll";
-import StaggerChildren from "@/components/ui/StaggerChildren";
-import { projects } from "@/config/projects";
-
-const defaultProjectImages: Record<string, string> = {
-  "1": "https://images.unsplash.com/photo-1585320806297-9794b3e4eeae?auto=format&fit=crop&w=1200&q=80",
-  "2": "https://images.unsplash.com/photo-1416879595882-3373a0480b5b?auto=format&fit=crop&w=1200&q=80",
-  "3": "https://images.unsplash.com/photo-1459411552884-841db9b3cc2a?auto=format&fit=crop&w=1200&q=80",
-};
+import { ArrowRight, Camera, MapPin, TreePine } from "lucide-react";
+import { projectsConfig } from "@/config/projects";
+import { Project } from "@/types/projects";
 
 export function FeaturedProjects() {
-  const featured = projects.slice(0, 3);
+  const featured = projectsConfig.filter((p: Project) => p.featured).slice(0, 3);
 
   return (
-    <section className="py-16 lg:py-24 bg-white dark:bg-neutral-900 transition-colors">
+    <section className="py-14 sm:py-18 bg-white border-b border-neutral-200">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <AnimateOnScroll className="text-center max-w-2xl mx-auto">
-          <span className="text-sm font-heading font-bold uppercase tracking-wider text-primary dark:text-primary-light">
-            Our Work
-          </span>
-          <h2 className="mt-2 text-3xl sm:text-4xl font-heading font-bold text-neutral-900 dark:text-white">
-            Recent Landscaping Projects
-          </h2>
-          <p className="mt-3 text-neutral-600 dark:text-neutral-300">
-            A selection of completed projects across Raleigh, Durham, Cary, and Chapel Hill.
-          </p>
-        </AnimateOnScroll>
-
-        <StaggerChildren className="mt-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {featured.map((p) => {
-            const imageSrc = defaultProjectImages[p.id] || "https://images.unsplash.com/photo-1585320806297-9794b3e4eeae?auto=format&fit=crop&w=1200&q=80";
-
-            return (
-              <div
-                key={p.id}
-                className="bg-neutral-50 dark:bg-neutral-800 rounded-2xl overflow-hidden border border-neutral-200 dark:border-neutral-700 shadow-card dark:shadow-none hover:shadow-card-hover transition-all flex flex-col"
-              >
-                <div className="relative h-56 w-full overflow-hidden">
-                  <Image
-                    src={imageSrc}
-                    alt={p.title}
-                    fill
-                    sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-                    className="object-cover"
-                  />
-                  <span className="absolute top-3 left-3 px-2.5 py-1 text-xs font-semibold bg-white/90 dark:bg-neutral-900/90 text-neutral-900 dark:text-white rounded-full shadow-sm">
-                    {p.category}
-                  </span>
-                </div>
-
-                <div className="p-6 flex-1 flex flex-col justify-between">
-                  <div>
-                    <div className="flex items-center gap-1.5 text-xs text-neutral-500 dark:text-neutral-400">
-                      <MapPin className="w-3.5 h-3.5 text-primary dark:text-primary-light" />
-                      <span>{p.location}</span>
-                    </div>
-                    <h3 className="mt-2 text-xl font-heading font-bold text-neutral-900 dark:text-white">
-                      {p.title}
-                    </h3>
-                    <p className="mt-2 text-sm text-neutral-600 dark:text-neutral-300 line-clamp-2">
-                      {p.description}
-                    </p>
-                  </div>
-
-                  <div className="mt-6 pt-4 border-t border-neutral-200 dark:border-neutral-700">
-                    <Link
-                      href="/projects"
-                      className="inline-flex items-center gap-2 text-sm font-semibold text-primary dark:text-primary-light hover:text-primary-dark transition-colors"
-                    >
-                      <span>View Project Gallery</span>
-                      <ArrowRight className="w-4 h-4" />
-                    </Link>
-                  </div>
-                </div>
-              </div>
-            );
-          })}
-        </StaggerChildren>
-
-        <AnimateOnScroll delay={0.3} className="mt-12 text-center">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+          <div>
+            <span className="text-xs font-bold text-primary uppercase tracking-wider">Local Work</span>
+            <h2 className="text-2xl sm:text-3xl font-extrabold font-heading text-neutral-900 mt-1">
+              Recent Work in Macomb County
+            </h2>
+          </div>
           <Link
             href="/projects"
-            className="inline-flex items-center gap-2 px-6 py-3 text-sm font-semibold text-white bg-primary hover:bg-primary-dark rounded-lg shadow-sm transition-all"
+            className="text-sm font-bold text-primary hover:text-primary-dark inline-flex items-center gap-1"
           >
-            <span>Explore All Projects</span>
+            <span>View All Projects</span>
             <ArrowRight className="w-4 h-4" />
           </Link>
-        </AnimateOnScroll>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          {featured.map((project: Project) => (
+            <div
+              key={project.id}
+              className="bg-neutral-50 rounded-xl border border-neutral-200 overflow-hidden shadow-sm flex flex-col justify-between"
+            >
+              <div className="aspect-video bg-neutral-100 border-b border-neutral-200 flex flex-col items-center justify-center p-4 text-center relative">
+                <Camera className="w-8 h-8 text-neutral-400 mb-1" />
+                <span className="px-2 py-0.5 rounded bg-amber-100 text-amber-900 text-[10px] font-bold uppercase">
+                  Replace with real photo
+                </span>
+                {project.divisionBadge && (
+                  <span className="absolute top-2 left-2 px-2 py-0.5 rounded bg-primary text-white text-[10px] font-bold">
+                    {project.divisionBadge}
+                  </span>
+                )}
+              </div>
+
+              <div className="p-5">
+                <div className="flex items-center justify-between text-xs text-neutral-500 mb-2">
+                  <span className="font-bold text-primary uppercase">{project.category}</span>
+                  <span className="flex items-center gap-1">
+                    <MapPin className="w-3 h-3 text-accent" />
+                    {project.location}
+                  </span>
+                </div>
+                <h3 className="text-base font-bold font-heading text-neutral-900 mb-2">
+                  {project.title}
+                </h3>
+                <p className="text-xs text-neutral-700 line-clamp-2">{project.description}</p>
+              </div>
+            </div>
+          ))}
+        </div>
       </div>
     </section>
   );

@@ -1,14 +1,11 @@
 ﻿export interface Project {
   id: string;
   title: string;
-  category: string;
+  category: "Tree Removal" | "Landscaping & Hardscaping" | "Snow & Ice Management";
   location: string;
   description: string;
   scope: string;
   images: string[];
-  beforeAfter?: {
-    before: string;
-    after: string;
-  };
   featured: boolean;
+  divisionBadge?: string;
 }

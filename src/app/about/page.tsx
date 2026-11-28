@@ -1,157 +1,152 @@
-"use client";
-import Image from "next/image";
+﻿import React from "react";
+import { Metadata } from "next";
 import Link from "next/link";
-import { ShieldCheck, Award, Users, HeartHandshake } from "lucide-react";
-import AnimateOnScroll from "@/components/ui/AnimateOnScroll";
-import StaggerChildren from "@/components/ui/StaggerChildren";
-import ProcessSteps from "@/components/sections/ProcessSteps";
-import FaqAccordion from "@/components/ui/FaqAccordion";
-import { CTABanner } from "@/components/sections/CTABanner";
-import { faqItems } from "@/config/faq";
+import { TreePine, ShieldCheck, MapPin, Phone, Calendar, CheckCircle2 } from "lucide-react";
+import { businessConfig } from "@/config/business";
 
-const values = [
-  {
-    icon: ShieldCheck,
-    title: "Licensed & Insured",
-    description: "Full liability and workers' compensation coverage for complete peace of mind on every project.",
-  },
-  {
-    icon: Award,
-    title: "10+ Years Experience",
-    description: "Over a decade of hands-on landscaping experience tailored specifically to Triangle soil and climate.",
-  },
-  {
-    icon: HeartHandshake,
-    title: "Transparent Pricing",
-    description: "Detailed, itemized quotes with zero hidden fees or unexpected charges down the road.",
-  },
-  {
-    icon: Users,
-    title: "Dedicated Local Crew",
-    description: "Uniformed, professional team members who respect your property, pets, and privacy.",
-  },
-];
+export const metadata: Metadata = {
+  title: `About Us | Celebrating 22+ Years | ${businessConfig.name}`,
+  description: `${businessConfig.name} and Unique Tree Experts have served Shelby Township, Washington Township, Rochester, and Rochester Hills since 2003.`,
+};
 
 export default function AboutPage() {
-  const aboutFaqs = faqItems.filter((f) => f.page === "both" || f.page === "services");
-
   return (
-    <div className="bg-white dark:bg-neutral-900 transition-colors">
-      {/* Page Header */}
-      <section className="bg-primary-dark text-white py-16 lg:py-20 relative overflow-hidden">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
-          <AnimateOnScroll>
-            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-heading font-bold">
-              About Oakline Outdoor Co.
-            </h1>
-            <p className="mt-4 text-lg text-white/80 max-w-2xl mx-auto">
-              Building lasting outdoor beauty across the Raleigh-Durham area with honesty, quality, and personal care.
-            </p>
-          </AnimateOnScroll>
-        </div>
-      </section>
-
-      {/* Our Mission */}
-      <section className="py-16 lg:py-24 bg-white dark:bg-neutral-900 transition-colors">
+    <div className="bg-white min-h-screen">
+      {/* Header */}
+      <section className="bg-neutral-900 text-white py-14 sm:py-20 border-b border-neutral-800">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
-            <AnimateOnScroll>
-              <div className="relative h-80 sm:h-[420px] rounded-2xl overflow-hidden shadow-elevated">
-                <Image
-                  src="https://images.unsplash.com/photo-1416879595882-3373a0480b5b?auto=format&fit=crop&w=1200&q=80"
-                  alt="Oakline Outdoor team working on a garden"
-                  fill
-                  className="object-cover"
-                />
-              </div>
-            </AnimateOnScroll>
-
-            <AnimateOnScroll delay={0.2}>
-              <div>
-                <span className="text-sm font-heading font-bold uppercase tracking-wider text-primary dark:text-primary-light">
-                  Our Mission
-                </span>
-                <h2 className="mt-2 text-3xl sm:text-4xl font-heading font-bold text-neutral-900 dark:text-white">
-                  Landscaping Done Right
-                </h2>
-                <div className="mt-4 space-y-4 text-neutral-600 dark:text-neutral-300 leading-relaxed">
-                  <p>
-                    Oakline Outdoor Co. was founded on a simple idea: homeowners in the Triangle deserve a landscaping partner who shows up, does quality work, and communicates clearly at every step.
-                  </p>
-                  <p>
-                    We know the frustration of unreliable contractors, vague quotes, and work that looks great for a week but falls apart by the end of the season. We built this company to be the opposite of that experience.
-                  </p>
-                  <p>
-                    Whether you need weekly mowing or a complete backyard transformation, we approach every project with the same standard of care, professionalism, and attention to detail.
-                  </p>
-                </div>
-              </div>
-            </AnimateOnScroll>
+          <div className="max-w-3xl">
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary text-white text-xs font-bold uppercase tracking-wider mb-4">
+              <Calendar className="w-3.5 h-3.5 text-accent-light" />
+              <span>Serving the Community Since {businessConfig.foundedYear}</span>
+            </span>
+            <h1 className="text-3xl sm:text-5xl font-black font-heading tracking-tight text-white">
+              Celebrating {businessConfig.yearsInBusiness} Years of Local Outdoor & Tree Expertise
+            </h1>
+            <p className="mt-4 text-base sm:text-lg text-neutral-300 leading-relaxed">
+              Founded in 2003 in Shelby Township, Michigan, <strong className="text-white">{businessConfig.legalName}</strong> has
+              built a reputation for tackling demanding tree removals, custom landscaping, and reliable winter snow management.
+            </p>
           </div>
         </div>
       </section>
 
-      {/* Core Values */}
-      <section className="py-16 lg:py-24 bg-neutral-50 dark:bg-neutral-800/50 transition-colors">
+      {/* Main Content */}
+      <section className="py-14 sm:py-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <AnimateOnScroll className="text-center max-w-2xl mx-auto">
-            <span className="text-sm font-heading font-bold uppercase tracking-wider text-primary dark:text-primary-light">
-              Why Homeowners Choose Us
-            </span>
-            <h2 className="mt-2 text-3xl sm:text-4xl font-heading font-bold text-neutral-900 dark:text-white">
-              Built on Trust &amp; Quality
-            </h2>
-            <p className="mt-3 text-neutral-600 dark:text-neutral-300">
-              Four pillars that guide every job we take on in Raleigh, Durham, and surrounding communities.
-            </p>
-          </AnimateOnScroll>
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
+            <div className="lg:col-span-7 space-y-6">
+              <h2 className="text-2xl sm:text-3xl font-extrabold font-heading text-neutral-900">
+                Built on Hard Work, Proper Equipment & Straightforward Service
+              </h2>
+              <p className="text-neutral-700 leading-relaxed">
+                For over two decades, homeowners and commercial property managers in Shelby Township and surrounding communities
+                have relied on our crew for jobs that require real experience and heavy-duty equipment.
+              </p>
 
-          <StaggerChildren className="mt-12 lg:mt-16 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
-            {values.map((v) => {
-              const Icon = v.icon;
-              return (
-                <div
-                  key={v.title}
-                  className="bg-white dark:bg-neutral-800 p-6 sm:p-8 rounded-2xl border border-neutral-200 dark:border-neutral-700 shadow-card dark:shadow-none hover:shadow-card-hover transition-all"
-                >
-                  <div className="w-12 h-12 rounded-xl bg-primary-lightest dark:bg-primary-dark/40 flex items-center justify-center text-primary dark:text-primary-light">
-                    <Icon className="w-6 h-6" />
-                  </div>
-                  <h3 className="mt-5 text-xl font-heading font-bold text-neutral-900 dark:text-white">
-                    {v.title}
-                  </h3>
-                  <p className="mt-2 text-sm text-neutral-600 dark:text-neutral-300 leading-relaxed">
-                    {v.description}
-                  </p>
+              {/* Unique Tree Experts Division Highlight */}
+              <div className="p-6 rounded-xl bg-primary-lightest border border-primary/20 space-y-2">
+                <div className="flex items-center gap-2 text-primary font-bold text-sm uppercase tracking-wider">
+                  <TreePine className="w-4 h-4 text-accent" />
+                  <span>Dedicated Tree Service Brand</span>
                 </div>
-              );
-            })}
-          </StaggerChildren>
+                <h3 className="text-xl font-bold font-heading text-neutral-900">
+                  {businessConfig.dbaDivisions.tree.name}
+                </h3>
+                <p className="text-sm text-neutral-700 leading-relaxed">
+                  {businessConfig.dbaDivisions.tree.description} Same local ownership, same direct phone line ({businessConfig.contact.phone}),
+                  and dedicated rigging and cutting capability for hazardous trees.
+                </p>
+              </div>
+
+              {businessConfig.flags.SHOW_INSURED && (
+                <div className="p-4 rounded-lg bg-accent-light/50 border border-accent/30 flex items-center gap-3 text-sm font-bold text-neutral-900">
+                  <ShieldCheck className="w-5 h-5 text-accent shrink-0" />
+                  <span>{businessConfig.flags.INSURANCE_STATEMENT}</span>
+                </div>
+              )}
+
+              <div className="pt-4">
+                <h3 className="text-lg font-bold font-heading text-neutral-900 mb-3">
+                  Why Property Owners Choose Us
+                </h3>
+                <ul className="space-y-2.5 text-sm text-neutral-800">
+                  <li className="flex items-start gap-2">
+                    <CheckCircle2 className="w-4 h-4 text-accent shrink-0 mt-0.5" />
+                    <span>Over 22 years of continuous local operation in Shelby Township (Since 2003)</span>
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <CheckCircle2 className="w-4 h-4 text-accent shrink-0 mt-0.5" />
+                    <span>Specialized in high-risk tree removal, tight quarters, and storm emergencies</span>
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <CheckCircle2 className="w-4 h-4 text-accent shrink-0 mt-0.5" />
+                    <span>Direct owner communication—call or text {businessConfig.contact.phone}</span>
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <CheckCircle2 className="w-4 h-4 text-accent shrink-0 mt-0.5" />
+                    <span>Thorough job site cleanup on every tree and landscape project</span>
+                  </li>
+                </ul>
+              </div>
+            </div>
+
+            {/* Sidebar Info Card */}
+            <div className="lg:col-span-5 space-y-6">
+              <div className="bg-neutral-50 rounded-xl border border-neutral-200 p-6 sm:p-8 space-y-5">
+                <h3 className="text-xl font-bold font-heading text-neutral-900">
+                  Company Headquarters & Service Area
+                </h3>
+
+                <div className="space-y-3 text-sm text-neutral-700">
+                  <div className="flex items-start gap-2.5">
+                    <MapPin className="w-4 h-4 text-primary shrink-0 mt-1" />
+                    <div>
+                      <strong className="block text-neutral-900">Address:</strong>
+                      <span>{businessConfig.contact.address.formatted}</span>
+                    </div>
+                  </div>
+
+                  <div className="flex items-start gap-2.5">
+                    <Phone className="w-4 h-4 text-accent shrink-0 mt-1" />
+                    <div>
+                      <strong className="block text-neutral-900">Phone / Text:</strong>
+                      <a href={businessConfig.contact.telLink} className="text-primary font-bold underline">
+                        {businessConfig.contact.phone}
+                      </a>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="pt-4 border-t border-neutral-200">
+                  <h4 className="text-xs font-bold text-neutral-900 uppercase tracking-wider mb-3">
+                    Primary Service Communities
+                  </h4>
+                  <div className="flex flex-wrap gap-2">
+                    {businessConfig.serviceAreas.primary.map((area) => (
+                      <span
+                        key={area}
+                        className="px-3 py-1.5 rounded-lg bg-white border border-neutral-200 text-xs font-semibold text-neutral-800"
+                      >
+                        {area}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+
+                <div className="pt-4">
+                  <Link
+                    href="/contact"
+                    className="w-full py-3.5 px-6 rounded-lg bg-primary hover:bg-primary-dark text-white font-bold text-sm text-center block transition-colors"
+                  >
+                    Request a Free Estimate
+                  </Link>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
       </section>
-
-      {/* How We Work */}
-      <ProcessSteps />
-
-      {/* FAQ */}
-      <section className="py-16 lg:py-24 bg-neutral-50 dark:bg-neutral-800/50 transition-colors">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          <AnimateOnScroll className="text-center">
-            <span className="text-sm font-heading font-bold uppercase tracking-wider text-primary dark:text-primary-light">
-              Got Questions?
-            </span>
-            <h2 className="mt-2 text-3xl sm:text-4xl font-heading font-bold text-neutral-900 dark:text-white">
-              Frequently Asked Questions
-            </h2>
-          </AnimateOnScroll>
-          <AnimateOnScroll delay={0.2} className="mt-10">
-            <FaqAccordion items={aboutFaqs} />
-          </AnimateOnScroll>
-        </div>
-      </section>
-
-      {/* CTA */}
-      <CTABanner />
     </div>
   );
 }

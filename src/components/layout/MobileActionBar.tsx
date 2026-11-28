@@ -1,30 +1,25 @@
-"use client";
-
-import { Phone, FileText } from "lucide-react";
+﻿import React from "react";
 import Link from "next/link";
+import { Phone, MessageSquare, ClipboardList } from "lucide-react";
 import { businessConfig } from "@/config/business";
 
 export function MobileActionBar() {
   return (
-    <div
-      className="fixed bottom-0 left-0 right-0 z-40 md:hidden bg-white dark:bg-neutral-800 border-t border-neutral-200 dark:border-neutral-700 shadow-[0_-2px_10px_rgba(0,0,0,0.08)]"
-      style={{ paddingBottom: "env(safe-area-inset-bottom, 0px)" }}
-    >
-      <div className="flex">
+    <div className="fixed bottom-0 left-0 right-0 z-50 bg-white border-t border-neutral-200 shadow-elevated p-2.5 sm:hidden">
+      <div className="grid grid-cols-2 gap-2">
         <a
-          href={`tel:+1${businessConfig.phone}`}
-          className="flex-1 flex items-center justify-center gap-2 py-3.5 text-sm font-semibold text-neutral-900 hover:bg-neutral-50 active:bg-neutral-100 transition-colors border-r border-neutral-200 dark:border-neutral-700 min-h-[52px]"
-          aria-label={`Call ${businessConfig.phoneDisplay}`}
+          href={businessConfig.contact.telLink}
+          className="flex items-center justify-center gap-2 py-3 px-4 rounded-lg bg-accent text-white font-bold text-sm shadow active:scale-[0.98] transition-all"
         >
-          <Phone className="h-4 w-4" aria-hidden="true" />
-          Call Now
+          <Phone className="w-4 h-4" />
+          <span>Call Now</span>
         </a>
         <Link
           href="/contact"
-          className="flex-1 flex items-center justify-center gap-2 py-3.5 text-sm font-semibold text-white bg-primary hover:bg-primary-dark active:bg-primary-dark transition-colors min-h-[52px]"
+          className="flex items-center justify-center gap-2 py-3 px-4 rounded-lg bg-primary text-white font-bold text-sm shadow active:scale-[0.98] transition-all"
         >
-          <FileText className="h-4 w-4" aria-hidden="true" />
-          Free Estimate
+          <ClipboardList className="w-4 h-4" />
+          <span>Free Quote</span>
         </Link>
       </div>
     </div>

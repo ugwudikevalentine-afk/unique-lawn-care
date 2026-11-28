@@ -1,79 +1,55 @@
-"use client";
+﻿import React from "react";
 import Link from "next/link";
-import { motion } from "framer-motion";
-import {
-  Scissors,
-  Leaf,
-  Flower2,
-  TreePine,
-  PenTool,
-  ArrowRight,
-} from "lucide-react";
-import { services } from "@/config/services";
-import { SectionContainer } from "@/components/layout/SectionContainer";
-import AnimateOnScroll from "@/components/ui/AnimateOnScroll";
-import StaggerChildren from "@/components/ui/StaggerChildren";
-
-const iconMap: Record<string, React.FC<{ className?: string }>> = {
-  Scissors,
-  Leaf,
-  Flower2,
-  TreePine,
-  PenTool,
-};
+import { ArrowRight, Check, TreePine, Shovel, Snowflake, Scissors } from "lucide-react";
+import { servicesConfig, ServiceItem } from "@/config/services";
 
 export function ServicesOverview() {
-  return (
-    <SectionContainer variant="white">
-      <AnimateOnScroll className="text-center mb-12 md:mb-16">
-        <p className="text-sm font-semibold tracking-widest uppercase text-primary dark:text-primary-light mb-3">
-          What We Do
-        </p>
-        <h2 className="font-heading text-3xl md:text-4xl font-bold text-neutral-900 dark:text-white mb-4">
-          Full-Service Residential Landscaping
-        </h2>
-        <p className="text-neutral-700 dark:text-neutral-300 text-lg max-w-2xl mx-auto">
-          Everything your yard needs, from routine mowing to complete outdoor
-          transformations — all from one reliable local team.
-        </p>
-      </AnimateOnScroll>
+  const getIcon = (id: string) => {
+    switch (id) {
+      case "tree-removal":
+        return <TreePine className="w-6 h-6 text-accent" />;
+      case "landscaping-hardscaping":
+        return <Shovel className="w-6 h-6 text-primary" />;
+      case "snow-ice-management":
+        return <Snowflake className="w-6 h-6 text-blue-600" />;
+      default:
+        return <Scissors className="w-6 h-6 text-emerald-600" />;
+    }
+  };
 
-      <StaggerChildren className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-        {services.map((service) => {
-          const Icon = iconMap[service.icon] || Leaf;
-          return (
-            <div key={service.id}>
+  return (
+    <section className="py-14 sm:py-18 bg-neutral-50 border-b border-neutral-200">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="text-center max-w-3xl mx-auto mb-12">
+          <span className="text-xs font-bold text-primary uppercase tracking-wider">Our Core Capabilities</span>
+          <h2 className="text-2xl sm:text-3xl font-extrabold font-heading text-neutral-900 mt-1">
+            Professional Tree, Landscape & Snow Services
+          </h2>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          {servicesConfig.services.map((service: ServiceItem) => (
+            <div
+              key={service.id}
+              className="bg-white rounded-xl border border-neutral-200 p-6 shadow-sm flex flex-col justify-between"
+            >
+              <div>
+                <div className="p-3 rounded-lg bg-neutral-100 w-fit mb-4">{getIcon(service.id)}</div>
+                <h3 className="text-lg font-bold font-heading text-neutral-900 mb-1">{service.title}</h3>
+                <p className="text-xs text-neutral-600 leading-relaxed mb-4">{service.description}</p>
+              </div>
+
               <Link
-                href={`/services#${service.slug}`}
-                className="group block h-full bg-neutral-50 dark:bg-neutral-800 border border-neutral-200 dark:border-neutral-700 rounded-2xl p-6 md:p-8 transition-all duration-300 hover:shadow-card-hover hover:-translate-y-0.5 hover:border-primary-light"
+                href="/services"
+                className="text-xs font-bold text-primary hover:text-primary-dark inline-flex items-center gap-1 pt-3 border-t border-neutral-100"
               >
-                <div className="w-12 h-12 rounded-xl bg-primary-lightest dark:bg-primary-dark/40 flex items-center justify-center mb-5 group-hover:bg-primary-light transition-colors">
-                  <Icon className="h-6 w-6 text-primary dark:text-primary-light" aria-hidden="true" />
-                </div>
-                <h3 className="font-heading text-xl font-semibold text-neutral-900 dark:text-white mb-2">
-                  {service.name}
-                </h3>
-                <p className="text-neutral-700 dark:text-neutral-300 text-sm leading-relaxed mb-4">
-                  {service.shortDescription}
-                </p>
-                <span className="inline-flex items-center gap-1 text-sm font-semibold text-primary dark:text-primary-light group-hover:gap-2 transition-all">
-                  Learn more
-                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                </span>
+                <span>Learn More</span>
+                <ArrowRight className="w-3.5 h-3.5" />
               </Link>
             </div>
-          );
-        })}
-      </StaggerChildren>
-
-      <AnimateOnScroll delay={0.2} className="text-center mt-12">
-        <Link
-          href="/services"
-          className="inline-flex items-center justify-center px-6 py-3 text-sm font-semibold text-white bg-primary hover:bg-primary-dark rounded-lg shadow-sm transition-all"
-        >
-          Explore All Services
-        </Link>
-      </AnimateOnScroll>
-    </SectionContainer>
+          ))}
+        </div>
+      </div>
+    </section>
   );
 }

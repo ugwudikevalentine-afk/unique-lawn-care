@@ -1,94 +1,107 @@
-import { Service } from "@/types/services";
+﻿export interface ServiceItem {
+  id: string;
+  title: string;
+  name?: string;
+  divisionBadge?: string;
+  tagline: string;
+  shortDescription?: string;
+  description: string;
+  priority: number;
+  isFeatured: boolean;
+  seasons: ("all" | "spring-summer" | "fall-winter")[];
+  features: string[];
+  ctaLabel: string;
+  image?: string;
+}
 
-export const services: Service[] = [
-  {
-    id: "1",
-    name: "Lawn Maintenance",
-    slug: "lawn-maintenance",
-    shortDescription:
-      "Weekly and bi-weekly mowing, edging, trimming, and blowing to keep your lawn looking its best.",
-    fullDescription:
-      "Our lawn maintenance service keeps your property looking sharp all season long. We follow a consistent schedule tailored to your grass type and the North Carolina growing season, adjusting mowing heights and frequency as conditions change. Every visit includes a clean finish — edges trimmed, walkways blown, and clippings managed so your yard looks cared-for the moment we leave.",
-    features: [
-      "Weekly or bi-weekly mowing schedules",
-      "Precision edging along walkways and beds",
-      "String trimming around trees, fences, and obstacles",
-      "Grass clipping cleanup and blowing",
-      "Seasonal mowing height adjustments",
-    ],
-    image: "https://images.unsplash.com/photo-1585320806297-9794b3e4eeae?auto=format&fit=crop&w=1200&q=80",
-    icon: "Scissors",
-  },
-  {
-    id: "2",
-    name: "Lawn Care & Seasonal Cleanup",
-    slug: "lawn-care",
-    shortDescription:
-      "Fertilization, aeration, overseeding, and thorough spring and fall cleanup to keep your lawn healthy year-round.",
-    fullDescription:
-      "Beyond mowing, your lawn needs targeted care to stay healthy and vibrant through the Triangle's hot summers and cool winters. Our lawn care programs address soil health, weed pressure, and seasonal transitions. Spring and fall cleanup services clear debris, leaves, and thatch so your lawn can breathe and recover between seasons.",
-    features: [
-      "Custom fertilization programs",
-      "Core aeration for compacted soil",
-      "Overseeding for thin or bare areas",
-      "Spring and fall leaf removal",
-      "Weed identification and control",
-    ],
-    image: "https://images.unsplash.com/photo-1592417817098-8fd3d9eb14a5?auto=format&fit=crop&w=1200&q=80",
-    icon: "Leaf",
-  },
-  {
-    id: "3",
-    name: "Mulching & Garden Beds",
-    slug: "mulching-garden-beds",
-    shortDescription:
-      "Fresh mulch installation, clean bed edging, weed removal, and garden bed renovation.",
-    fullDescription:
-      "Well-maintained garden beds transform the look of your property and reduce long-term maintenance. We install premium hardwood and pine mulch, redefine bed edges for a crisp appearance, and remove invasive weeds before they take hold. Whether you need a seasonal mulch refresh or a complete bed renovation, we handle the details.",
-    features: [
-      "Premium hardwood and pine mulch installation",
-      "Clean bed edging and definition",
-      "Weed removal and prevention",
-      "Bed reshaping and expansion",
-      "Seasonal mulch refresh",
-    ],
-    image: "https://images.unsplash.com/photo-1416879595882-3373a0480b5b?auto=format&fit=crop&w=1200&q=80",
-    icon: "Flower2",
-  },
-  {
-    id: "4",
-    name: "Planting & Softscaping",
-    slug: "planting-softscaping",
-    shortDescription:
-      "Expert selection and installation of shrubs, trees, perennials, and seasonal color suited to the Triangle climate.",
-    fullDescription:
-      "The right plants make all the difference between a yard and a landscape. We select species that thrive in the Raleigh-Durham climate — Zone 7b/8a — considering sun exposure, soil conditions, and your maintenance preferences. From foundation plantings to perennial borders and seasonal color rotations, we install with care and set your plants up for long-term success.",
-    features: [
-      "Native and climate-adapted plant selection",
-      "Shrub and tree installation",
-      "Perennial and annual flower beds",
-      "Seasonal color rotations",
-      "Soil amendment and bed preparation",
-    ],
-    image: "https://images.unsplash.com/photo-1459411552884-841db9b3cc2a?auto=format&fit=crop&w=1200&q=80",
-    icon: "TreePine",
-  },
-  {
-    id: "5",
-    name: "Landscape Design & Installation",
-    slug: "landscape-design",
-    shortDescription:
-      "Complete landscape renovation, outdoor living spaces, and custom hardscaping coordination for a total property transformation.",
-    fullDescription:
-      "Ready for a complete transformation? Our landscape design and installation service covers the full scope of residential outdoor projects. We work with you to develop a plan that fits your property, lifestyle, and budget, then execute it with attention to grading, drainage, plant placement, and hardscape integration.",
-    features: [
-      "Custom landscape design and planning",
-      "Full property renovation",
-      "Hardscaping coordination (patios, walkways, retaining walls)",
-      "Outdoor living space creation",
-      "Drainage and grading solutions",
-    ],
-    image: "https://images.unsplash.com/photo-1585320806297-9794b3e4eeae?auto=format&fit=crop&w=1200&q=80",
-    icon: "PenTool",
-  },
-];
+export const servicesConfig: {
+  services: ServiceItem[];
+  additionalServicesNote: string;
+} = {
+  services: [
+    {
+      id: "tree-removal",
+      title: "Tree Removal & High-Risk Tree Services",
+      name: "Tree Removal & High-Risk Tree Services",
+      divisionBadge: "Unique Tree Experts",
+      tagline: "Precision cutting, crane work, and tight-space high-risk removals.",
+      shortDescription: "Specialized hazardous tree cutting, 24/7 storm damage clearing, and precision felling.",
+      description: "Operated by our dedicated division, Unique Tree Experts. We specialize in complex, high-risk tree removals near structures, precision felling, storm damage clearance, and stump grinding with professional rigging equipment.",
+      priority: 1,
+      isFeatured: true,
+      seasons: ["all", "fall-winter", "spring-summer"],
+      features: [
+        "High-Risk & Hazardous Tree Removal",
+        "Large Canopy Precision Rigging",
+        "Storm Damage Cleanup & 24/7 Emergency Service",
+        "Stump Grinding & Root Clearing",
+        "Deadwood Pruning & Canopy Thinning",
+      ],
+      ctaLabel: "Request Tree Removal Quote",
+      image: "/images/services/tree-removal.jpg",
+    },
+    {
+      id: "landscaping-hardscaping",
+      title: "Landscaping & Custom Hardscaping",
+      name: "Landscaping & Custom Hardscaping",
+      tagline: "Premium outdoor transformations, retaining walls, and custom stone installations.",
+      shortDescription: "Paver patios, structural retaining walls, bed installation, and complete property transformations.",
+      description: "Elevate your property with custom landscape design, paver patios, stone retaining walls, grading, and fresh bed redesigns engineered for durability and curb appeal across Macomb County.",
+      priority: 2,
+      isFeatured: true,
+      seasons: ["all", "spring-summer", "fall-winter"],
+      features: [
+        "Paver Patios, Walkways & Steps",
+        "Structural Retaining Walls & Stone Edging",
+        "Landscape Renovation & Bed Installation",
+        "Shrub & Tree Planting",
+        "Drainage Solutions & Sod Installation",
+      ],
+      ctaLabel: "Get a Landscaping Estimate",
+      image: "/images/services/landscaping.jpg",
+    },
+    {
+      id: "snow-ice-management",
+      title: "Commercial & Residential Snow & Ice Management",
+      name: "Commercial & Residential Snow & Ice Management",
+      tagline: "Reliable, on-call clearing and salting during harsh Michigan winters.",
+      shortDescription: "Rapid snow plowing, dedicated salting, and 24/7 on-call dispatch throughout Shelby Twp.",
+      description: "Keep driveways, private roads, and commercial lots clear and safe. We provide rapid snow plowing, dedicated salting, and 24/7 on-call dispatch throughout Shelby Twp and surrounding townships.",
+      priority: 3,
+      isFeatured: true,
+      seasons: ["fall-winter"],
+      features: [
+        "Commercial & Residential Lot Plowing",
+        "Salting & Ice Prevention Treatments",
+        "24/7 On-Call Emergency Storm Dispatch",
+        "Sidewalk & Walkway Clearing",
+        "Seasonal & Per-Push Service Agreements",
+      ],
+      ctaLabel: "Request Snow Service",
+      image: "/images/services/snow-removal.jpg",
+    },
+    {
+      id: "lawn-care",
+      title: "Lawn Care & Maintenance",
+      name: "Lawn Care & Maintenance",
+      tagline: "Dedicated seasonal maintenance for our valued landscaping clients.",
+      shortDescription: "Scheduled mowing, sharp edge trimming, spring & fall property cleanups.",
+      description: "Consistent, clean lawn maintenance, edging, aeration, and seasonal cleanup packages for residential and commercial properties.",
+      priority: 4,
+      isFeatured: false,
+      seasons: ["spring-summer"],
+      features: [
+        "Scheduled Mowing & Sharp Edge Trimming",
+        "Spring & Fall Property Cleanups",
+        "Core Aeration & Overseeding",
+        "Mulch Replenishment & Bed Weeding",
+      ],
+      ctaLabel: "Schedule Maintenance",
+      image: "/images/services/lawn-care.jpg",
+    },
+  ],
+  additionalServicesNote: "Also available upon request: Custom Deck Building and Pool Maintenance Services.",
+};
+
+// Re-export for component compatibility
+export const services = servicesConfig.services;

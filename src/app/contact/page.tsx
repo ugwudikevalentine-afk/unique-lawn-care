@@ -1,185 +1,128 @@
-"use client";
-
-import { Suspense } from "react";
-import Image from "next/image";
-import { Phone, Mail, MapPin, Clock } from "lucide-react";
+﻿import React, { Suspense } from "react";
+import { Metadata } from "next";
+import { Phone, MessageSquare, Mail, MapPin, Clock, AlertTriangle } from "lucide-react";
 import { businessConfig } from "@/config/business";
-import { faqItems } from "@/config/faq";
-import { SectionContainer } from "@/components/layout/SectionContainer";
 import { EstimateForm } from "@/components/forms/EstimateForm";
-import { FaqAccordion } from "@/components/ui/Accordion";
-import { AnimateOnScroll } from "@/components/animation/AnimateOnScroll";
 
-const contactFaqs = faqItems.filter(
-  (f) => f.page === "contact" || f.page === "both"
-);
-
-const faqJsonLd = {
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  mainEntity: contactFaqs.map((f) => ({
-    "@type": "Question",
-    name: f.question,
-    acceptedAnswer: {
-      "@type": "Answer",
-      text: f.answer,
-    },
-  })),
+export const metadata: Metadata = {
+  title: `Contact & Free Estimate | ${businessConfig.name} - ${businessConfig.contact.phone}`,
+  description: `Call or text ${businessConfig.contact.phone} for a free tree removal, landscaping, or snow management estimate in Shelby Township, MI.`,
 };
-
-function ContactContent() {
-  return (
-    <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
-      />
-
-      {/* Hero */}
-      <section className="relative h-[35vh] md:h-[45vh] min-h-[280px] flex items-end overflow-hidden">
-        <div className="absolute inset-0">
-          <Image
-            src="https://images.unsplash.com/photo-1585320806297-9794b3e4eeae?w=1920&h=800&fit=crop&q=80"
-            alt="Beautiful residential landscape at golden hour"
-            fill
-            priority
-            className="object-cover"
-            sizes="100vw"
-          />
-          <div className="absolute inset-0 bg-gradient-to-t from-primary-dark/80 via-primary-dark/40 to-transparent" />
-        </div>
-        <div className="relative z-10 mx-auto max-w-7xl px-5 md:px-10 lg:px-16 pb-10 md:pb-14 w-full">
-          <h1 className="font-heading text-4xl md:text-5xl font-bold text-white mb-3">
-            Get Your Free Estimate
-          </h1>
-          <p className="text-white/85 text-lg md:text-xl max-w-2xl leading-relaxed">
-            Tell us about your project and we will get back to you within one
-            business day. No obligation. No pressure.
-          </p>
-        </div>
-      </section>
-
-      {/* Form + Contact Info */}
-      <SectionContainer variant="white">
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-12 lg:gap-16">
-          <div className="lg:col-span-2">
-            <AnimateOnScroll>
-              <EstimateForm />
-            </AnimateOnScroll>
-          </div>
-
-          <AnimateOnScroll delay={0.15}>
-            <aside className="space-y-8">
-              <div>
-                <h2 className="font-heading text-xl font-bold text-neutral-900 dark:text-neutral-50 mb-5">
-                  Other Ways to Reach Us
-                </h2>
-                <ul className="space-y-4">
-                  <li>
-                    <a
-                      href={`tel:+1${businessConfig.phone}`}
-                      className="flex items-start gap-3 group"
-                    >
-                      <div className="w-10 h-10 rounded-card bg-primary-lightest flex items-center justify-center shrink-0 group-hover:bg-primary-light transition-colors">
-                        <Phone className="h-5 w-5 text-primary" aria-hidden="true" />
-                      </div>
-                      <div>
-                        <p className="text-sm font-medium text-neutral-900 dark:text-neutral-50">Phone</p>
-                        <p className="text-primary font-semibold group-hover:underline">
-                          {businessConfig.phoneDisplay}
-                        </p>
-                      </div>
-                    </a>
-                  </li>
-                  <li>
-                    <a
-                      href={`mailto:${businessConfig.email}`}
-                      className="flex items-start gap-3 group"
-                    >
-                      <div className="w-10 h-10 rounded-card bg-primary-lightest flex items-center justify-center shrink-0 group-hover:bg-primary-light transition-colors">
-                        <Mail className="h-5 w-5 text-primary" aria-hidden="true" />
-                      </div>
-                      <div>
-                        <p className="text-sm font-medium text-neutral-900 dark:text-neutral-50">Email</p>
-                        <p className="text-primary font-semibold group-hover:underline break-all">
-                          {businessConfig.email}
-                        </p>
-                      </div>
-                    </a>
-                  </li>
-                  <li className="flex items-start gap-3">
-                    <div className="w-10 h-10 rounded-card bg-primary-lightest flex items-center justify-center shrink-0">
-                      <MapPin className="h-5 w-5 text-primary" aria-hidden="true" />
-                    </div>
-                    <div>
-                      <p className="text-sm font-medium text-neutral-900 dark:text-neutral-50">Service Area</p>
-                      <p className="text-neutral-700 dark:text-neutral-200 text-sm">
-                        {businessConfig.serviceArea.slice(0, 5).join(", ")} &amp; more
-                      </p>
-                    </div>
-                  </li>
-                  <li className="flex items-start gap-3">
-                    <div className="w-10 h-10 rounded-card bg-primary-lightest flex items-center justify-center shrink-0">
-                      <Clock className="h-5 w-5 text-primary" aria-hidden="true" />
-                    </div>
-                    <div>
-                      <p className="text-sm font-medium text-neutral-900 dark:text-neutral-50">Hours</p>
-                      <ul className="text-neutral-700 dark:text-neutral-200 text-sm space-y-0.5">
-                        {businessConfig.hours.map((h) => (
-                          <li key={h.day}>
-                            {h.day}: {h.hours}
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-                  </li>
-                </ul>
-              </div>
-
-              <div className="bg-primary-lightest rounded-card p-5">
-                <p className="text-sm font-semibold text-primary-dark mb-1">
-                  Prefer to talk?
-                </p>
-                <p className="text-sm text-neutral-700 dark:text-neutral-200 mb-3">
-                  Give us a call and we will discuss your project over the phone.
-                </p>
-                <a
-                  href={`tel:+1${businessConfig.phone}`}
-                  className="inline-flex items-center gap-2 text-primary font-semibold hover:text-primary-dark transition-colors"
-                >
-                  <Phone className="h-4 w-4" aria-hidden="true" />
-                  {businessConfig.phoneDisplay}
-                </a>
-              </div>
-            </aside>
-          </AnimateOnScroll>
-        </div>
-      </SectionContainer>
-
-      {/* FAQ */}
-      <SectionContainer variant="light">
-        <div className="max-w-3xl mx-auto">
-          <AnimateOnScroll className="text-center mb-10">
-            <p className="text-sm font-semibold tracking-widest uppercase text-primary mb-3">
-              Questions
-            </p>
-            <h2 className="font-heading text-3xl md:text-4xl font-bold text-neutral-900 dark:text-neutral-50">
-              Frequently Asked Questions
-            </h2>
-          </AnimateOnScroll>
-          <AnimateOnScroll delay={0.1}>
-            <FaqAccordion items={contactFaqs} />
-          </AnimateOnScroll>
-        </div>
-      </SectionContainer>
-    </>
-  );
-}
 
 export default function ContactPage() {
   return (
-    <Suspense>
-      <ContactContent />
-    </Suspense>
+    <div className="bg-neutral-50 min-h-screen">
+      {/* Header */}
+      <section className="bg-neutral-900 text-white py-14 sm:py-16 border-b border-neutral-800">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="max-w-3xl">
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-accent text-white text-xs font-bold uppercase tracking-wider mb-3">
+              <span>Fast Free Estimates • Call or Text</span>
+            </span>
+            <h1 className="text-3xl sm:text-5xl font-black font-heading tracking-tight text-white">
+              Contact {businessConfig.name}
+            </h1>
+            <p className="mt-3 text-base sm:text-lg text-neutral-300">
+              Reach out by phone, text message, or the estimate request form below.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* Main Contact Grid */}
+      <section className="py-14 sm:py-16">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
+            {/* Left Column: Direct Contact Info */}
+            <div className="lg:col-span-5 space-y-6">
+              <div className="bg-white rounded-xl border border-neutral-200 p-6 sm:p-8 shadow-sm space-y-6">
+                <h2 className="text-xl font-bold font-heading text-neutral-900">
+                  Direct Contact Information
+                </h2>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-3">
+                  <a
+                    href={businessConfig.contact.telLink}
+                    className="p-4 rounded-lg bg-primary text-white hover:bg-primary-dark transition-colors flex items-center gap-3"
+                  >
+                    <Phone className="w-5 h-5 text-accent-light shrink-0" />
+                    <div>
+                      <span className="block text-xs uppercase tracking-wider text-blue-200 font-semibold">
+                        Call Us Directly
+                      </span>
+                      <span className="text-lg font-extrabold">{businessConfig.contact.phone}</span>
+                    </div>
+                  </a>
+
+                  <a
+                    href={businessConfig.contact.smsLink}
+                    className="p-4 rounded-lg bg-accent text-white hover:bg-accent-dark transition-colors flex items-center gap-3"
+                  >
+                    <MessageSquare className="w-5 h-5 text-white shrink-0" />
+                    <div>
+                      <span className="block text-xs uppercase tracking-wider text-emerald-100 font-semibold">
+                        Send a Text Message
+                      </span>
+                      <span className="text-lg font-extrabold">{businessConfig.contact.phone}</span>
+                    </div>
+                  </a>
+                </div>
+
+                <div className="space-y-4 pt-4 border-t border-neutral-100 text-sm">
+                  <div className="flex items-start gap-3">
+                    <Mail className="w-5 h-5 text-primary shrink-0 mt-0.5" />
+                    <div>
+                      <strong className="block text-neutral-900">Email:</strong>
+                      <a
+                        href={`mailto:${businessConfig.contact.email}`}
+                        className="text-primary hover:underline break-all"
+                      >
+                        {businessConfig.contact.email}
+                      </a>
+                    </div>
+                  </div>
+
+                  <div className="flex items-start gap-3">
+                    <MapPin className="w-5 h-5 text-primary shrink-0 mt-0.5" />
+                    <div>
+                      <strong className="block text-neutral-900">Office Address:</strong>
+                      <p className="text-neutral-700">{businessConfig.contact.address.formatted}</p>
+                      <a
+                        href={businessConfig.contact.address.googleMapsUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-xs font-bold text-primary underline mt-1 inline-block"
+                      >
+                        Open in Google Maps
+                      </a>
+                    </div>
+                  </div>
+
+                  <div className="flex items-start gap-3">
+                    <Clock className="w-5 h-5 text-primary shrink-0 mt-0.5" />
+                    <div>
+                      <strong className="block text-neutral-900">Hours & Availability:</strong>
+                      <p className="text-neutral-700">{businessConfig.contact.hours}</p>
+                    </div>
+                  </div>
+
+                  <div className="p-3.5 rounded-lg bg-amber-50 border border-amber-200 flex items-start gap-2.5 text-xs text-amber-900 font-semibold">
+                    <AlertTriangle className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
+                    <span>{businessConfig.contact.emergency}</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Right Column: Estimate Form */}
+            <div className="lg:col-span-7">
+              <Suspense fallback={<div className="p-8 bg-white rounded-xl border">Loading form...</div>}>
+                <EstimateForm />
+              </Suspense>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
   );
 }
