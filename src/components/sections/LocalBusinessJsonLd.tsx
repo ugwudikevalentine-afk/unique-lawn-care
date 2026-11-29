@@ -9,7 +9,7 @@ export function LocalBusinessJsonLd() {
     name: businessConfig.name,
     legalName: businessConfig.legalName,
     alternateName: businessConfig.dbaDivisions.tree.name,
-    description: "Professional high-risk tree removal, custom landscaping, and winter snow management in Shelby Township, Washington Township, and Rochester.",
+    description: "Professional high-risk tree removal, custom landscaping, and winter snow management in Shelby Township, Washington Township, Rochester, and Rochester Hills.",
     telephone: businessConfig.contact.phone,
     email: businessConfig.contact.email,
     address: {

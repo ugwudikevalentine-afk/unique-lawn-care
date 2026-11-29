@@ -11,7 +11,7 @@ const values = [
     icon: Shield,
     title: "Locally Owned Since 2003",
     description:
-      "Over 22 years of dedicated service in Shelby Township, Washington Township, and Rochester. We take pride in every property we touch.",
+      "Over 22 years of dedicated service in Shelby Township, Washington Township, Rochester, and Rochester Hills. We take pride in every property we touch.",
   },
   {
     icon: Star,
@@ -44,9 +44,10 @@ export function ValuePropositions() {
           What Sets Our Crew Apart
         </h2>
         <p className="text-sm sm:text-base text-neutral-600 dark:text-neutral-300 max-w-2xl mx-auto">
-          Serving homeowners and commercial properties across Shelby Twp, Washington Twp, and Rochester since {businessConfig.foundedYear}.
+          Serving homeowners and commercial properties across Shelby Twp, Washington Twp, Rochester, and Rochester Hills since {businessConfig.foundedYear}.
         </p>
       </AnimateOnScroll>
+
       <StaggerChildren className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
         {values.map((value) => {
           const Icon = value.icon;

@@ -62,22 +62,20 @@ export function Hero({ season = businessConfig.flags.DEFAULT_SEASON }: HeroProps
             )}
           </h1>
 
-          {/* Subtitle */}
+          {/* Subtitle - Exactly 2 Sentences */}
           <p className="mt-5 text-base sm:text-lg text-neutral-200 leading-relaxed font-normal max-w-2xl">
             {isWinter ? (
               <>
-                Operated by <strong className="text-white font-semibold">Unique Tree Experts</strong> and Unique Lawn Care LLC.
-                Specialized bucket-lift tree cutting, storm damage response, and on-call commercial & residential snow clearing across Shelby Township, Washington Township, and Rochester.
+                Unique Lawn Care LLC | Unique Tree Experts. Providing tree removal, bucket-lift tree cutting and snow and ice management across Shelby Township, Washington Township, Rochester, and Rochester Hills.
               </>
             ) : (
               <>
-                Operated by <strong className="text-white font-semibold">Unique Tree Experts</strong> and Unique Lawn Care LLC.
-                Delivering high-risk tree removals, paver hardscaping, retaining walls, and seasonal lawn care throughout Macomb and Oakland County since 2003.
+                Unique Lawn Care LLC | Unique Tree Experts. Delivering tree removal, bucket-lift tree cutting, custom landscaping, and lawn care across Shelby Township, Washington Township, Rochester, and Rochester Hills.
               </>
             )}
           </p>
 
-          {/* Primary Action Buttons */}
+          {/* Primary Action Buttons (Call Now & Text Us Only) */}
           <div className="mt-8 flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5">
             <a
               href={businessConfig.contact.telLink}
@@ -86,6 +84,7 @@ export function Hero({ season = businessConfig.flags.DEFAULT_SEASON }: HeroProps
               <Phone className="w-5 h-5" />
               <span>Call Now: {businessConfig.contact.phone}</span>
             </a>
+
             <a
               href={businessConfig.contact.smsLink}
               className="px-6 py-4 rounded-lg bg-primary hover:bg-primary-dark text-white font-bold text-base border border-blue-400/30 transition-all flex items-center justify-center gap-2 active:scale-[0.99]"
@@ -93,11 +92,15 @@ export function Hero({ season = businessConfig.flags.DEFAULT_SEASON }: HeroProps
               <MessageSquare className="w-5 h-5" />
               <span>Text Us for Estimate</span>
             </a>
+          </div>
+
+          {/* Free Quote as Text Link Below */}
+          <div className="mt-4">
             <Link
               href="/contact"
-              className="px-5 py-4 rounded-lg bg-white/10 hover:bg-white/20 text-white font-semibold text-sm transition-all flex items-center justify-center gap-1.5 backdrop-blur-sm"
+              className="inline-flex items-center gap-1.5 text-sm font-semibold text-neutral-300 hover:text-white underline underline-offset-4 decoration-neutral-500 hover:decoration-white transition-colors"
             >
-              <span>Get Free Quote</span>
+              <span>Prefer to send a message? Get a Free Online Quote</span>
               <ArrowRight className="w-4 h-4" />
             </Link>
           </div>
@@ -106,7 +109,7 @@ export function Hero({ season = businessConfig.flags.DEFAULT_SEASON }: HeroProps
           <div className="mt-10 pt-6 border-t border-neutral-800/80 grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs text-neutral-300 font-medium">
             <div className="flex items-center gap-2">
               <ShieldCheck className="w-4 h-4 text-emerald-400 shrink-0" />
-              <span>Shelby Twp Local Contractor</span>
+              <span>Serving Macomb & Oakland County</span>
             </div>
             <div className="flex items-center gap-2">
               <TreePine className="w-4 h-4 text-emerald-400 shrink-0" />
