@@ -5,8 +5,8 @@ import { businessConfig } from "@/config/business";
 import { EstimateForm } from "@/components/forms/EstimateForm";
 
 export const metadata: Metadata = {
-  title: `Contact & Free Estimate | ${businessConfig.name} - ${businessConfig.contact.phone}`,
-  description: `Call or text ${businessConfig.contact.phone} for a free tree removal, landscaping, or snow management estimate in Shelby Township, MI.`,
+  title: `Contact & Request an Estimate | ${businessConfig.name} - ${businessConfig.contact.phone}`,
+  description: `Call or text ${businessConfig.contact.phone} for a tree removal, landscaping, or snow management estimate in Shelby Township, MI.`,
 };
 
 export default function ContactPage() {
@@ -17,7 +17,7 @@ export default function ContactPage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl">
             <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-accent text-white text-xs font-bold uppercase tracking-wider mb-3">
-              <span>Fast Free Estimates • Call or Text</span>
+              <span>Request an Estimate • Call or Text</span>
             </span>
             <h1 className="text-3xl sm:text-5xl font-black font-heading tracking-tight text-white">
               Contact {businessConfig.name}
@@ -60,7 +60,7 @@ export default function ContactPage() {
                   >
                     <MessageSquare className="w-5 h-5 text-white shrink-0" />
                     <div>
-                      <span className="block text-xs uppercase tracking-wider text-emerald-100 font-semibold">
+                      <span className="block text-xs uppercase tracking-wider text-white/90 font-semibold">
                         Send a Text Message
                       </span>
                       <span className="text-lg font-extrabold">{businessConfig.contact.phone}</span>

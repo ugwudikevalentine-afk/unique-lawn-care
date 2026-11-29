@@ -1,6 +1,6 @@
 ﻿import React from "react";
 import Link from "next/link";
-import { Phone, MessageSquare, ClipboardList } from "lucide-react";
+import { Phone, ClipboardList } from "lucide-react";
 import { businessConfig } from "@/config/business";
 
 export function MobileActionBar() {
@@ -19,7 +19,7 @@ export function MobileActionBar() {
           className="flex items-center justify-center gap-2 py-3 px-4 rounded-lg bg-primary text-white font-bold text-sm shadow active:scale-[0.98] transition-all"
         >
           <ClipboardList className="w-4 h-4" />
-          <span>Free Quote</span>
+          <span>Get an Estimate</span>
         </Link>
       </div>
     </div>

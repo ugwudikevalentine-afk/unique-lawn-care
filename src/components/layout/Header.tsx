@@ -19,7 +19,7 @@ export function Header() {
               <span className="text-xl sm:text-2xl font-black font-heading text-primary tracking-tight whitespace-nowrap">
                 Unique Lawn Care
               </span>
-              <span className="text-xs font-bold text-accent px-1.5 py-0.5 bg-accent-light/50 rounded border border-accent/20">
+              <span className="text-xs font-bold text-accent px-1.5 py-0.5 bg-accent/10 rounded border border-accent/20">
                 LLC
               </span>
             </div>
@@ -54,9 +54,9 @@ export function Header() {
             </a>
             <Link
               href="/contact"
-              className="px-4 py-2 rounded-lg bg-primary hover:bg-primary-dark text-white font-bold text-sm shadow-sm transition-colors"
+              className="px-4 py-2 rounded-lg bg-accent hover:bg-accent-dark text-white font-bold text-sm shadow-sm transition-colors"
             >
-              Free Estimate
+              Get an Estimate
             </Link>
           </div>
 

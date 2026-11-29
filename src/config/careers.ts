@@ -14,14 +14,16 @@ export const careersConfig: {
   positions: JobPosition[];
 } = {
   headline: "Join the Unique Lawn Care & Tree Crew",
-  subheadline: "We are always looking for dependable, hard-working team members who take pride in doing quality work across Shelby Township and surrounding areas.",
+  subheadline:
+    "We are always looking for dependable, hard-working team members who take pride in doing quality work across Shelby Township and surrounding areas.",
   positions: [
     {
       id: "seasonal-crew",
       title: "Seasonal Crew Member (Spring / Summer / Fall)",
       type: "Seasonal Full-Time / Part-Time",
       pay: "Competitive pay based on experience",
-      description: "Hands-on work across landscaping installations, bed maintenance, lawn care, tree ground support, and seasonal cleanups.",
+      description:
+        "Hands-on work across landscaping installations, bed maintenance, lawn care, tree ground support, and seasonal cleanups.",
       requirements: [
         "Valid driver's license with a clean driving record",
         "Ability to safely back up a truck and utility trailer",
@@ -40,8 +42,9 @@ export const careersConfig: {
       id: "year-round-on-call",
       title: "Year-Round / On-Call Crew (Tree Work & Snow Management)",
       type: "Year-Round / On-Call Hourly",
-      pay: "Competitive pay based on experience (Emergency/Snow differential)",
-      description: "Year-round field operations including tree trimming/removal ground work, chainsaw operation, and on-call winter snow plowing and salting.",
+      pay: "Competitive pay based on experience",
+      description:
+        "Year-round field operations including tree trimming/removal ground work, chainsaw operation, and on-call winter snow plowing and salting.",
       requirements: [
         "Valid driver's license (must be eligible to drive company trucks)",
         "Experience backing up trailers in tight residential driveways and lots",

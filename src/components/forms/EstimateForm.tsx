@@ -20,8 +20,8 @@ const estimateSchema = z.object({
 
 type EstimateFormValues = z.infer<typeof estimateSchema>;
 
-// Configurable endpoint with placeholder fallback
-const FORMSPREE_ENDPOINT = process.env.NEXT_PUBLIC_FORMSPREE_ENDPOINT || "https://formspree.io/f/[FORMSPREE_ENDPOINT]";
+const FORMSPREE_ENDPOINT =
+  process.env.NEXT_PUBLIC_FORMSPREE_ENDPOINT || "https://formspree.io/f/[FORMSPREE_ENDPOINT]";
 
 export function EstimateForm() {
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -48,7 +48,6 @@ export function EstimateForm() {
   });
 
   const onSubmit = async (data: EstimateFormValues) => {
-    // Honeypot spam trap verification
     if (data.honeypot) {
       console.warn("Spam submission blocked via honeypot.");
       return;
@@ -59,7 +58,6 @@ export function EstimateForm() {
 
     try {
       if (FORMSPREE_ENDPOINT.includes("[FORMSPREE_ENDPOINT]")) {
-        // Preview/Development mode fallback
         console.log("[Preview Mode] Estimate form submitted:", data);
         setSubmitted(true);
         reset();
@@ -93,7 +91,7 @@ export function EstimateForm() {
     <div className="bg-white rounded-xl border border-neutral-200 shadow-card p-6 sm:p-8">
       {submitted ? (
         <div className="text-center py-10 space-y-4">
-          <div className="w-14 h-14 rounded-full bg-accent-light text-accent flex items-center justify-center mx-auto">
+          <div className="w-14 h-14 rounded-full bg-accent/10 text-accent flex items-center justify-center mx-auto">
             <CheckCircle2 className="w-8 h-8" />
           </div>
           <h3 className="text-2xl font-bold font-heading text-neutral-900">Estimate Request Received!</h3>
@@ -127,7 +125,7 @@ export function EstimateForm() {
           <div className="border-b border-neutral-100 pb-4">
             <div className="flex items-center gap-2 text-primary font-bold text-sm mb-1">
               <TreePine className="w-4 h-4 text-accent" />
-              <span>Free & Prompt Estimates across Macomb County</span>
+              <span>Request an Estimate across Shelby Township and surrounding communities.</span>
             </div>
             <p className="text-xs text-neutral-600">
               Fill out this quick form or call/text directly at{" "}
@@ -203,7 +201,7 @@ export function EstimateForm() {
               </label>
               <input
                 type="text"
-                placeholder="e.g. Shelby Twp, Washington Twp, Rochester"
+                placeholder="e.g. Shelby Twp, Washington Twp, Rochester, Rochester Hills"
                 className="w-full px-3.5 py-2.5 rounded-lg border border-neutral-300 focus:border-primary focus:ring-2 focus:ring-primary/20 text-neutral-900 text-sm"
                 {...register("address")}
               />
@@ -267,14 +265,14 @@ export function EstimateForm() {
             <button
               type="submit"
               disabled={isSubmitting}
-              className="w-full sm:flex-1 py-3.5 px-6 rounded-lg bg-primary hover:bg-primary-dark text-white font-bold text-sm shadow transition-colors flex items-center justify-center gap-2 disabled:opacity-60"
+              className="w-full sm:flex-1 py-3.5 px-6 rounded-lg bg-accent hover:bg-accent-dark text-white font-bold text-sm shadow transition-colors flex items-center justify-center gap-2 disabled:opacity-60"
             >
               <Send className="w-4 h-4" />
-              <span>{isSubmitting ? "Sending Details..." : "Request Free Estimate"}</span>
+              <span>{isSubmitting ? "Sending Details..." : "Request an Estimate"}</span>
             </button>
             <a
               href={businessConfig.contact.smsLink}
-              className="w-full sm:w-auto py-3.5 px-6 rounded-lg bg-accent hover:bg-accent-dark text-white font-bold text-sm shadow transition-colors flex items-center justify-center gap-2"
+              className="w-full sm:w-auto py-3.5 px-5 rounded-lg bg-neutral-100 hover:bg-neutral-200 text-neutral-900 font-bold text-sm transition-colors flex items-center justify-center gap-2"
             >
               <MessageSquare className="w-4 h-4" />
               <span>Text Us Directly</span>

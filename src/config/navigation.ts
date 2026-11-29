@@ -28,7 +28,7 @@ export const navigationConfig: {
     { label: "Projects Gallery", href: "/projects" },
     { label: "Join Our Crew", href: "/careers" },
     { label: "About Us", href: "/about" },
-    { label: "Contact & Free Quote", href: "/contact" },
+    { label: "Request an Estimate", href: "/contact" },
   ],
   actions: {
     call: {
@@ -36,7 +36,7 @@ export const navigationConfig: {
       href: "tel:5867092312",
     },
     quote: {
-      label: "Free Estimate",
+      label: "Get an Estimate",
       href: "/contact",
     },
   },

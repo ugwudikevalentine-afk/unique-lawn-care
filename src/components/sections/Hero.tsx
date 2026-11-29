@@ -32,7 +32,7 @@ export function Hero({ season = businessConfig.flags.DEFAULT_SEASON }: HeroProps
           {/* Top Badges */}
           <div className="flex flex-wrap items-center gap-2 mb-6">
             <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary/90 border border-blue-400/40 text-white text-xs font-bold uppercase tracking-wider shadow-sm">
-              <TreePine className="w-3.5 h-3.5 text-emerald-400" />
+              <TreePine className="w-3.5 h-3.5 text-accent" />
               <span>Celebrating {businessConfig.yearsInBusiness} Years • Est. {businessConfig.foundedYear}</span>
             </span>
 
@@ -42,22 +42,22 @@ export function Hero({ season = businessConfig.flags.DEFAULT_SEASON }: HeroProps
                 <span>Winter Tree & Snow Operations</span>
               </span>
             ) : (
-              <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-emerald-950/80 text-emerald-200 border border-emerald-700/60 text-xs font-bold">
-                <Sun className="w-3.5 h-3.5 text-emerald-300" />
+              <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-accent/20 text-accent border border-accent/40 text-xs font-bold">
+                <Sun className="w-3.5 h-3.5 text-accent" />
                 <span>Spring/Summer Landscaping & Tree Care</span>
               </span>
             )}
           </div>
 
-          {/* Main Headline */}
+          {/* Main Headline - Single unified dark green accent */}
           <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black font-heading tracking-tight text-white leading-[1.15]">
             {isWinter ? (
               <>
-                High-Risk Tree Removal & <span className="text-emerald-400">Winter Snow Management</span>
+                High-Risk Tree Removal & <span className="text-accent">Winter Snow Management</span>
               </>
             ) : (
               <>
-                High-Risk Tree Removal & <span className="text-emerald-400">Custom Landscaping</span>
+                High-Risk Tree Removal & <span className="text-accent">Custom Landscaping</span>
               </>
             )}
           </h1>
@@ -94,29 +94,29 @@ export function Hero({ season = businessConfig.flags.DEFAULT_SEASON }: HeroProps
             </a>
           </div>
 
-          {/* Free Quote as Text Link Below */}
+          {/* Request an Estimate as Text Link Below */}
           <div className="mt-4">
             <Link
               href="/contact"
               className="inline-flex items-center gap-1.5 text-sm font-semibold text-neutral-300 hover:text-white underline underline-offset-4 decoration-neutral-500 hover:decoration-white transition-colors"
             >
-              <span>Prefer to send a message? Get a Free Online Quote</span>
+              <span>Prefer to send a message? Request an Estimate</span>
               <ArrowRight className="w-4 h-4" />
             </Link>
           </div>
 
-          {/* Trust Highlights */}
+          {/* Trust Highlights - Single unified green */}
           <div className="mt-10 pt-6 border-t border-neutral-800/80 grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs text-neutral-300 font-medium">
             <div className="flex items-center gap-2">
-              <ShieldCheck className="w-4 h-4 text-emerald-400 shrink-0" />
+              <ShieldCheck className="w-4 h-4 text-accent shrink-0" />
               <span>Serving Macomb & Oakland County</span>
             </div>
             <div className="flex items-center gap-2">
-              <TreePine className="w-4 h-4 text-emerald-400 shrink-0" />
+              <TreePine className="w-4 h-4 text-accent shrink-0" />
               <span>Unique Tree Experts Division</span>
             </div>
             <div className="flex items-center gap-2">
-              <Phone className="w-4 h-4 text-emerald-400 shrink-0" />
+              <Phone className="w-4 h-4 text-accent shrink-0" />
               <span>Fast Call & Text Estimates</span>
             </div>
           </div>

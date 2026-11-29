@@ -15,10 +15,10 @@ export function Footer() {
           <div className="space-y-4">
             <div>
               <span className="text-2xl font-black font-heading text-white tracking-tight">
-                Unique Lawn Care <span className="text-xs text-accent-light font-bold">LLC</span>
+                Unique Lawn Care <span className="text-xs text-accent font-bold">LLC</span>
               </span>
-              <p className="text-sm font-semibold text-emerald-400 flex items-center gap-1.5 mt-1">
-                <TreePine className="w-4 h-4" />
+              <p className="text-sm font-semibold text-accent flex items-center gap-1.5 mt-1">
+                <TreePine className="w-4 h-4 text-accent" />
                 <span>DBA Unique Tree Experts</span>
               </p>
             </div>
@@ -28,7 +28,7 @@ export function Footer() {
             </p>
             {businessConfig.flags.SHOW_INSURED && (
               <div className="p-3 rounded-lg bg-neutral-800 border border-neutral-700 text-xs text-neutral-300 flex items-start gap-2">
-                <ShieldCheck className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
+                <ShieldCheck className="w-4 h-4 text-accent shrink-0 mt-0.5" />
                 <span>{businessConfig.flags.INSURANCE_STATEMENT}</span>
               </div>
             )}
@@ -43,7 +43,7 @@ export function Footer() {
                   href={businessConfig.contact.telLink}
                   className="flex items-center gap-2 text-neutral-300 hover:text-white transition-colors"
                 >
-                  <Phone className="w-4 h-4 text-accent-light" />
+                  <Phone className="w-4 h-4 text-accent" />
                   <span>Call: {businessConfig.contact.phone}</span>
                 </a>
               </li>
@@ -52,7 +52,7 @@ export function Footer() {
                   href={businessConfig.contact.smsLink}
                   className="flex items-center gap-2 text-neutral-300 hover:text-white transition-colors"
                 >
-                  <Phone className="w-4 h-4 text-accent-light" />
+                  <Phone className="w-4 h-4 text-accent" />
                   <span>Text: {businessConfig.contact.phone}</span>
                 </a>
               </li>
@@ -61,16 +61,16 @@ export function Footer() {
                   href={`mailto:${businessConfig.contact.email}`}
                   className="flex items-center gap-2 text-neutral-300 hover:text-white transition-colors"
                 >
-                  <Mail className="w-4 h-4 text-accent-light" />
+                  <Mail className="w-4 h-4 text-accent" />
                   <span className="break-all">{businessConfig.contact.email}</span>
                 </a>
               </li>
               <li className="flex items-start gap-2 text-neutral-300">
-                <MapPin className="w-4 h-4 text-accent-light shrink-0 mt-0.5" />
+                <MapPin className="w-4 h-4 text-accent shrink-0 mt-0.5" />
                 <span>{businessConfig.contact.address.formatted}</span>
               </li>
             </ul>
-            <p className="text-xs text-emerald-400 font-semibold pt-1">
+            <p className="text-xs text-accent font-semibold pt-1">
               {businessConfig.contact.emergency}
             </p>
           </div>
@@ -102,7 +102,7 @@ export function Footer() {
             <ul className="space-y-1.5 text-sm text-neutral-300 font-medium">
               {businessConfig.serviceAreas.primary.map((area) => (
                 <li key={area} className="flex items-center gap-1.5">
-                  <span className="w-1.5 h-1.5 rounded-full bg-accent-light" />
+                  <span className="w-1.5 h-1.5 rounded-full bg-accent" />
                   <span>{area}</span>
                 </li>
               ))}
